@@ -264,8 +264,8 @@
       return;
     }
 
-    // Read the actual resting layout, with sticky positioning temporarily released.
-    // Document coordinates make these destinations independent of restored scroll.
+    // Use the portrait's resting document coordinates so restored scroll
+    // positions do not change the destination.
     const source = portrait.source.getBoundingClientRect();
     const target = portrait.target.getBoundingClientRect();
     portrait.start = { left: source.left, top: source.top, width: source.width, height: source.height };
