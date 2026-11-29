@@ -163,17 +163,12 @@ green halo and a slight lift on hover, with no increase in glow intensity. Navig
 fades in during the move, and normal page scrolling resumes on arrival. The animation
 uses its own progress instead of moving the document on each frame. The introductory
 text fades out before the portfolio text appears; its font size, width, and line breaks stay fixed
-throughout the motion. After entry, the introduction and its scroll space
-are removed, so scrolling back up stops at the portfolio. The session key
-`portfolio-profile-welcome-seen` skips the profile welcome on refresh and return
-visits in the same tab. Section bookmarks open their destination directly.
-Reduced-motion preferences and short viewports keep the introduction in normal
-page flow.
-
-The profile welcome is offered once per tab session and starts hidden in the HTML
-until that first visit is confirmed. Internal returns, bookmarked sections, reloads,
-and browser history go directly to the main content, including when the opening
-was left unfinished. Portfolio links target the About section explicitly.
+throughout the motion. Scroll back to the top to see the portrait return to the
+full-screen introduction. The sidebar portrait and the homepage footer’s **Back to
+top** link also lead there. Within the same tab, `portfolio-profile-welcome-seen`
+starts return visits in the portfolio. Section bookmarks open their sections
+directly, and `#top` opens the introduction. Reduced-motion preferences and
+short viewports use ordinary scrolling between the introduction and the portfolio.
 
 The sidebar displays an **Open to work** badge beneath the Computer Engineer role and
 highlights the résumé link across the full sidebar width beneath LinkedIn. The
