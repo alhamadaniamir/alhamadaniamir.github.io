@@ -15,7 +15,7 @@
   --shadow: #173f3017;
   --portrait-ring: #6aa885;
   --portrait-glow: #68ab85;
-  --reading-width: 56rem;
+  --reading-width: 59rem;
   --page-gutter: 48px;
   --serif: Georgia, "Times New Roman", serif;
   --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
@@ -77,11 +77,13 @@ body { isolation: isolate; }
   overflow: hidden;
   color: var(--accent);
 }
-/* Let the artwork drift through the margins while text has solid paper behind it. */
+/* Clear artwork from the edges of each letter and leave the surrounding space open. */
 @media screen {
-  .hero-copy, .hero-scroll-cue, .page-layout > main, .archive-main, .site-footer {
-    background-color: var(--paper);
-    box-shadow: 0 0 16px 10px var(--paper);
+  :where(.home-hero, .page-layout, .archive-main, .site-footer) :where(
+    h1, h2, h3, p, li, .section-eyebrow, .interest-number, a:not(.button, .hero-resume, .profile-resume)
+  ):not(:is(.project, .approach-section, .archive-cta, .certificate-marquee) *) {
+    paint-order: stroke fill;
+    -webkit-text-stroke: 3px var(--paper);
   }
 }
 .engineering-mark {
@@ -237,20 +239,20 @@ html.theme-reveal::view-transition { pointer-events: none; }
 
 /* Cross-page snapshots blend the content while the shared header stays in place. */
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.theme-reveal) .site-header { view-transition-name: site-header; }
-  html:active-view-transition-type(page)::view-transition-old(root),
-  html:active-view-transition-type(page)::view-transition-new(root) {
+  html:not(.theme-reveal, .profile-return) .site-header { view-transition-name: site-header; }
+  html:is(.profile-return, :active-view-transition-type(page))::view-transition-old(root),
+  html:is(.profile-return, :active-view-transition-type(page))::view-transition-new(root) {
     animation-duration: .36s;
     animation-timing-function: cubic-bezier(.4, 0, .2, 1);
     animation-fill-mode: both;
     mix-blend-mode: plus-lighter;
   }
-  html:active-view-transition-type(page)::view-transition-old(root) { animation-name: page-depart; }
-  html:active-view-transition-type(page)::view-transition-new(root) { animation-name: page-arrive; }
+  html:is(.profile-return, :active-view-transition-type(page))::view-transition-old(root) { animation-name: page-depart; }
+  html:is(.profile-return, :active-view-transition-type(page))::view-transition-new(root) { animation-name: page-arrive; }
   html:active-view-transition-type(page)::view-transition-group(site-header),
   html:active-view-transition-type(page)::view-transition-old(site-header),
   html:active-view-transition-type(page)::view-transition-new(site-header) { animation: none; mix-blend-mode: normal; }
-  html:active-view-transition-type(page)::view-transition { pointer-events: none; }
+  html:is(.profile-return, :active-view-transition-type(page))::view-transition { pointer-events: none; }
 }
 @keyframes page-depart { from { opacity: 1; } to { opacity: 0; } }
 @keyframes page-arrive { from { opacity: 0; } to { opacity: 1; } }
@@ -831,13 +833,32 @@ html.media-viewer-open { overflow: hidden; }
 .hero-morph-ready .home-hero { position: fixed; z-index: 5; top: 0; right: 0; left: 0; height: 100svh; min-height: 0; pointer-events: none; }
 .hero-morph-ready .hero-socials, .hero-morph-ready .hero-resume, .hero-morph-ready .hero-scroll-cue { pointer-events: auto; }
 .hero-morph-ready .page-layout { position: relative; z-index: 3; }
-.hero-morph-ready .hero-portrait { position: fixed; z-index: 1; left: var(--flight-origin-x); top: var(--flight-origin-y); width: var(--flight-width); height: var(--flight-height); border-radius: var(--flight-radius); transform: translate3d(var(--flight-x), var(--flight-y), 0); opacity: var(--opening-flight-opacity, 1); pointer-events: auto; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--portrait-ring) calc(var(--opening-glow, 1) * 100%), transparent), 0 0 22px color-mix(in srgb, var(--portrait-glow) calc(var(--opening-glow, 1) * 28%), transparent), 0 0 48px color-mix(in srgb, var(--portrait-glow) calc(var(--opening-glow, 1) * 16%), transparent); }
+.hero-morph-ready .hero-portrait {
+  position: fixed;
+  z-index: 1;
+  left: var(--flight-origin-x);
+  top: var(--flight-origin-y);
+  width: var(--flight-width);
+  height: var(--flight-height);
+  border-radius: var(--flight-radius);
+  transform-origin: top left;
+  transform: translate3d(var(--flight-x), var(--flight-y), 0) scale(var(--flight-scale-x), var(--flight-scale-y));
+  opacity: var(--opening-flight-opacity, 1);
+  pointer-events: auto;
+  box-shadow: none;
+}
 .hero-entry-running .home-hero .hero-portrait { pointer-events: none; will-change: transform, opacity; }
 .hero-morph-ready .hero-copy { opacity: var(--opening-extras, 1); transform: translate3d(var(--opening-copy-shift, 0px), 0, 0); }
-.hero-morph-ready .hero-portrait-ring { opacity: var(--opening-extras, 1); transform: scale(var(--opening-ring-scale, .96)); transition: none; }
+.hero-morph-ready .hero-portrait-ring {
+  opacity: var(--opening-extras, 1);
+  transform: scale(var(--opening-ring-scale, .96));
+  border-color: var(--portrait-ring);
+  box-shadow: 0 0 0 1px var(--portrait-ring), 0 0 22px color-mix(in srgb, var(--portrait-glow) 28%, transparent), 0 0 48px color-mix(in srgb, var(--portrait-glow) 16%, transparent);
+  transition: none;
+}
 .hero-morph-ready .hero-scroll-cue { opacity: var(--opening-cue, 1); }
 .hero-morph-complete .home-hero { visibility: hidden; pointer-events: none; }
-.hero-morph-active .page-layout { transform: translateY(calc(var(--opening-offset, 0px) + var(--opening-reveal-y, 0px))); opacity: var(--opening-reveal-opacity, 0); }
+.hero-morph-active .page-layout { transform: translate3d(0, calc(var(--opening-offset, 0px) + var(--opening-reveal-y, 0px)), 0); opacity: var(--opening-reveal-opacity, 0); }
 .hero-morph-active .profile-mark { opacity: var(--opening-portrait-opacity, 0); }
 .hero-morph-active .profile > :not(.profile-mark) { opacity: var(--opening-sidebar-opacity, 0); }
 .profile-name-text, .intro-lead-text { display: block; }

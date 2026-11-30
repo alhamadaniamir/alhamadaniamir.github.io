@@ -29,9 +29,12 @@
   let frame = 0;
   let measuring = false;
   let printing = false;
+  let compact = false;
   let pendingFocus = null;
   let entryFrame = 0;
   let destination = null;
+  let returnOffset = 0;
+  let returnTransition = null;
   let touchStart = null;
   let autoplayProgress = null;
   const sessionKey = 'portfolio-profile-welcome-seen';
@@ -43,6 +46,7 @@
   const px = value => `${value.toFixed(3)}px`;
   const loading = () => root.matches('.page-preparing, .page-loading, .welcome-active');
   const beforePortfolio = () => window.scrollY < distance - 1;
+  const nearPortfolioStart = () => window.scrollY <= distance + 100;
 
   function focusContent(target) {
     if (!target.hasAttribute('tabindex')) {
@@ -56,7 +60,8 @@
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
     if (measuring || printing || !distance) return;
-    const progress = autoplayProgress ?? (beforePortfolio() ? clamp(window.scrollY / distance) : 1);
+    const scrollTop = window.scrollY;
+    const progress = autoplayProgress ?? (scrollTop < distance - 1 ? clamp(scrollTop / distance) : 1);
     lastProgress = progress;
     const active = progress < 1;
     const navigation = ease((progress - .4) / .46);
@@ -79,36 +84,36 @@
       }
     }
     if (!enabled || !active) return;
-    layout.style.setProperty('--opening-offset', px(Math.min(0, window.scrollY - distance)));
-    const departure = ease((progress - .04) / .34);
+    const offset = returnOffset * ease(progress);
+    layout.style.setProperty('--opening-offset', px(scrollTop - distance + offset));
+    const departure = ease((progress - .03) / .45);
     hero.style.setProperty('--opening-extras', String(1 - departure));
     hero.style.setProperty('--opening-copy-shift', px(-12 * departure));
     hero.style.setProperty('--opening-ring-scale', String(.96 + .06 * departure));
     hero.style.setProperty('--opening-cue', String(1 - ease((progress - .12) / .25)));
-    const reveal = ease((progress - .24) / .46);
+    const reveal = ease((progress - .27) / .48);
     layout.style.setProperty('--opening-reveal-opacity', String(reveal));
     layout.style.setProperty('--opening-reveal-y', px(12 * (1 - reveal)));
-    profile.style.setProperty('--opening-sidebar-opacity', String(ease((progress - .62) / .36)));
-    hero.style.setProperty('--opening-glow', String(1 - ease((progress - .4) / .5)));
+    profile.style.setProperty('--opening-sidebar-opacity', String(ease((progress - .55) / .45)));
     // Once the portraits align, show the sidebar photo under the departing one.
-    profile.style.setProperty('--opening-portrait-opacity', String(ease((progress - .8) / .08)));
-    hero.style.setProperty('--opening-flight-opacity', String(1 - ease((progress - .88) / .11)));
+    profile.style.setProperty('--opening-portrait-opacity', String(ease((progress - .89) / .035)));
+    hero.style.setProperty('--opening-flight-opacity', String(1 - ease((progress - .91) / .09)));
+    const travel = compact ? 8 : 18;
     textPieces.forEach((piece, index) => {
       const delay = index < 2 ? .31 + index * .04 : .42 + (index - 2) * .04;
       const p = ease((progress - delay) / .4);
-      const travel = window.innerWidth <= 760 ? 8 : 18;
       piece.style.setProperty('--piece-shift', px((index % 2 ? 1 : -1) * travel * (1 - p)));
       piece.style.setProperty('--piece-opacity', String(p));
     });
 
-    const p = ease((progress - .03) / .77);
+    const p = ease((progress - .02) / .87);
     const { start, end, source } = portrait;
-    const lift = window.innerWidth <= 760 ? 5 : 12;
+    const lift = compact ? 5 : 12;
     source.style.setProperty('--flight-x', px(mix(start.left, end.left, p) - start.left));
-    source.style.setProperty('--flight-y', px(mix(start.top, end.top, p) - start.top - Math.sin(Math.PI * p) * lift));
-    source.style.setProperty('--flight-width', px(mix(start.width, end.width, p)));
-    source.style.setProperty('--flight-height', px(mix(start.height, end.height, p)));
-    source.style.setProperty('--flight-radius', px((1 - p) * Math.min(start.width, start.height) / 2));
+    source.style.setProperty('--flight-y', px(mix(start.top, end.top, p) - start.top + offset * p - Math.sin(Math.PI * p) * lift));
+    source.style.setProperty('--flight-scale-x', mix(1, end.width / start.width, p).toFixed(5));
+    source.style.setProperty('--flight-scale-y', mix(1, end.height / start.height, p).toFixed(5));
+    source.style.setProperty('--flight-radius', `${50 * (1 - p)}%`);
   }
 
   function scheduleRender() {
@@ -125,11 +130,13 @@
     }
     autoplayProgress = null;
     destination = null;
+    returnOffset = 0;
     body.classList.remove('hero-entry-running');
     if (wasRunning) scheduleRender();
   }
 
   function showPortfolio() {
+    stopReturnTransition();
     cancelEntry();
     if (hero.contains(pendingFocus)) pendingFocus = null;
     // Land at the end of the portrait's travel. The same space stays available
@@ -145,10 +152,11 @@
   }
 
   // Run the portrait animation in either direction from a single scroll.
-  function animateOpening(to, from) {
+  function animateOpening(to, from, offset = 0) {
     const started = performance.now();
-    const duration = to === 0 ? 680 : entryDuration;
+    const duration = to === 0 ? 780 : entryDuration;
     destination = to;
+    returnOffset = offset;
     autoplayProgress = from;
     body.classList.add('hero-entry-running');
     render();
@@ -168,22 +176,47 @@
 
   function enterPortfolio() {
     if (!enabled || loading() || entryFrame || !beforePortfolio()) return;
+    stopReturnTransition();
     if (hero.contains(document.activeElement)) pendingFocus ??= profileLink;
     animateOpening(1, clamp(window.scrollY / distance));
   }
 
+  function stopReturnTransition() {
+    returnTransition?.skipTransition();
+    returnTransition = null;
+    root.classList.remove('profile-return');
+  }
+
   function returnToIntroduction(focus = false) {
-    if (loading() || destination === 0) return;
+    if (loading() || destination === 0 || returnTransition) return;
     const active = document.activeElement;
     pendingFocus = focus || layout.contains(active) || header.contains(active) || footer.contains(active) ? heroTitle : null;
     const from = autoplayProgress ?? lastProgress;
     cancelEntry();
-    if (enabled && from > 0 && window.scrollY <= distance + 100) {
-      animateOpening(0, Math.min(from, .999));
+    if (enabled && from > 0 && nearPortfolioStart()) {
+      animateOpening(0, Math.min(from, .999), distance - window.scrollY);
       return;
     }
-    showIntroduction();
+
     // From deeper sections, reveal the profile without passing through About.
+    if (!motion.matches && typeof document.startViewTransition === 'function' && !root.classList.contains('theme-reveal')) {
+      root.classList.add('profile-return');
+      const transition = document.startViewTransition(() => {
+        if (returnTransition === transition) showIntroduction();
+      });
+      returnTransition = transition;
+      transition.ready.catch(() => {});
+      transition.updateCallbackDone.catch(() => {});
+      const cleanup = () => {
+        if (returnTransition !== transition) return;
+        returnTransition = null;
+        root.classList.remove('profile-return');
+      };
+      transition.finished.then(cleanup, cleanup);
+      return;
+    }
+
+    showIntroduction();
     if (!motion.matches && typeof hero.animate === 'function') {
       hero.animate([{ opacity: .55 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
     }
@@ -195,7 +228,13 @@
       if (event.cancelable) event.preventDefault();
       return;
     }
-    if (event.deltaY < 0) { cancelEntry(true); return; }
+    if (event.deltaY < 0) {
+      if (!entryFrame && !beforePortfolio() && nearPortfolioStart() && event.cancelable) {
+        event.preventDefault();
+        returnToIntroduction();
+      } else cancelEntry(true);
+      return;
+    }
     if (event.deltaY > 0 && (entryFrame || beforePortfolio())) {
       if (!event.cancelable) return;
       event.preventDefault();
@@ -252,7 +291,9 @@
     const previousDistance = distance;
     const progress = autoplayProgress ?? (distance ? clamp(previousY / distance) : 0);
     const previousDestination = destination;
+    const previousOffset = returnOffset;
     cancelEntry();
+    compact = window.innerWidth <= 760;
     const headerHeight = header.offsetHeight;
     root.style.setProperty('--header-height', px(headerHeight));
     hero.hidden = false;
@@ -273,6 +314,8 @@
       portrait.end = { left: target.left, top: target.top + window.scrollY - distance, width: target.width, height: target.height };
       portrait.source.style.setProperty('--flight-origin-x', px(source.left));
       portrait.source.style.setProperty('--flight-origin-y', px(source.top));
+      portrait.source.style.setProperty('--flight-width', px(source.width));
+      portrait.source.style.setProperty('--flight-height', px(source.height));
     } else {
       // Short viewports and reduced motion use ordinary document scrolling.
       body.classList.remove('hero-morph-ready');
@@ -292,7 +335,7 @@
     if (Math.abs(top - window.scrollY) > 1) window.scrollTo({ top, behavior: 'instant' });
     render();
     if (previousDestination === 0) {
-      if (enabled) animateOpening(0, progress);
+      if (enabled) animateOpening(0, Math.min(progress, .999), previousOffset);
       else showIntroduction();
     } else if (previousDestination === 1 && enabled) enterPortfolio();
   }
@@ -378,7 +421,7 @@
   window.addEventListener('pageshow', event => {
     if (event.persisted) render();
   });
-  window.addEventListener('pagehide', () => { cancelEntry(); cancelAnimationFrame(frame); frame = 0; });
+  window.addEventListener('pagehide', () => { stopReturnTransition(); cancelEntry(); cancelAnimationFrame(frame); frame = 0; });
   window.addEventListener('beforeprint', () => { cancelEntry(true); printing = true; body.classList.remove('hero-morph-active'); });
   window.addEventListener('afterprint', () => { printing = false; measure(); });
   motion.addEventListener('change', measure);
