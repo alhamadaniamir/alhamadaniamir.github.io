@@ -510,8 +510,27 @@
           <div class="section-heading"><div><p class="section-eyebrow">IDEAS, PUT INTO ACTION</p><h2 id="work-title">Selected work.</h2></div></div>
           <p class="section-intro">Projects across hardware, software, and the connections between them.</p><article class="project" id="vision-scale">
   <div class="project-topline"><span class="project-category">EMBEDDED SYSTEMS · COMPUTER VISION · THESIS </span></div>
-  <h3 class="project-title-long">Computer Vision-Based Fruit Detection Automated IoT Weighing Scale with AI-Driven Sales Forecasting and Data Analytics</h3><p class="project-subtitle">Turning a physical measurement into a connected sales workflow.</p>
-  <p>A connected fruit scale built around an ESP32 controller, a load cell, and an ESP32-CAM. The scale coordinates image identification through a Rust and Gemini API, computes the price from measured weight, and records confirmed sales in Firebase.</p><p class="project-connection">The hardware side of a connected research system. <a href="#fruityvens">FruityVens</a> imports its sale records, sends updated prices back, and provides the sales analytics and forecasting interface.</p>
+  <h3 class="project-title-long">Computer Vision-Based Fruit Detection Automated IoT Weighing Scale with AI-Driven Sales Forecasting and Data Analytics</h3>
+  <div class="project-overview">
+    <div class="project-brief">
+      <p class="project-subtitle">Turning a physical measurement into a connected sales workflow.</p>
+      <p>A connected fruit scale built around an ESP32 controller, a load cell, and an ESP32-CAM. The scale coordinates image identification through a Rust and Gemini API, computes the price from measured weight, and records confirmed sales in Firebase.</p>
+      <p class="project-connection">The hardware side of a connected research system. <a href="#fruityvens">FruityVens</a> imports its sale records, sends updated prices back, and provides the sales analytics and forecasting interface.</p>
+      <dl class="project-specs" aria-label="Weighing scale dimensions in centimeters">
+        <div><dt>Base footprint</dt><dd>35 × 31.7 cm</dd></div>
+        <div><dt>Weighing platform</dt><dd>33.9 × 24.4 cm</dd></div>
+        <div><dt>Overall height</dt><dd>55 cm</dd></div>
+        <div><dt>Camera mount</dt><dd>14.6 cm</dd></div>
+      </dl>
+    </div>
+    <figure class="media-item project-figure project-figure--drawing">
+      <a class="media-image-link" href="assets/projects/vision-scale/scale-dimensions.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size weighing scale dimension drawing">
+        <img class="project-image" src="assets/projects/vision-scale/scale-dimensions.jpeg" alt="Dimensioned CAD view of the fruit scale showing the overhead camera mount, weighing platform, and enclosure." width="475" height="372" loading="lazy" decoding="async">
+        <span class="media-open" aria-hidden="true">View full size ↗</span>
+      </a>
+      <figcaption><span class="media-type">DIMENSION DRAWING</span>Isometric view of the scale enclosure and overhead camera mount.</figcaption>
+    </figure>
+  </div>
   <details class="project-details" open><summary>Project details &amp; media <span aria-hidden="true">+</span></summary><div class="details-content"><div class="project-media" role="group" aria-label="IoT weighing scale project documentation"><figure class="media-item">
   <a class="media-image-link" href="assets/projects/vision-scale/scale-prototype.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Fruit-weighing scale prototype with an overhead camera, front display, and sample fruit on a laboratory table.">
     <img class="project-image" src="assets/projects/vision-scale/scale-prototype.jpeg" alt="Fruit-weighing scale prototype with an overhead camera, front display, and sample fruit on a laboratory table." width="3024" height="4032" loading="lazy" decoding="async">
@@ -552,15 +571,22 @@
   <div class="project-bottom"><p class="project-stack">ESP32 · ESP32-CAM · C++ · NAU7802 · ESP-NOW · Rust · Gemini · Firebase</p><div class="project-links"><a href="https://github.com/alhamadaniamir/My-thesis-Project-correlation-with-FruityVens-App">Hardware &amp; API <span aria-hidden="true">↗</span></a></div></div>
  </article><article class="project" id="fruityvens">
   <div class="project-topline"><span class="project-category">MOBILE DEVELOPMENT · IOT · DATA ANALYTICS · THESIS </span></div>
-  <h3>FruityVens</h3><p class="project-subtitle">The companion app that makes scale data useful to a vendor.</p>
-  <p>A Flutter companion app for fruit inventory, sales analytics, and AI-driven sales forecasting. Its Python service uses gradient boosting regression to estimate seven-day demand from sales history, while SQLite and Firebase keep the vendor’s records available offline and synchronized with the scale.</p><p class="project-connection">The software companion to the <a href="#vision-scale">computer-vision weighing scale</a>. Automated measurements come from the hardware; inventory, reporting, and forecasting live in the app and its Python service. The app also supports manual and offline workflows.</p>
+  <h3>FruityVens</h3>
+  <div class="project-overview">
+    <div class="project-brief">
+      <p class="project-subtitle">The companion app that makes scale data useful to a vendor.</p>
+      <p>A Flutter companion app for fruit inventory, sales analytics, and AI-driven sales forecasting. Its Python service uses gradient boosting regression to estimate seven-day demand from sales history, while SQLite and Firebase keep the vendor’s records available offline and synchronized with the scale.</p>
+      <p class="project-connection">The software companion to the <a href="#vision-scale">computer-vision weighing scale</a>. Automated measurements come from the hardware; inventory, reporting, and forecasting live in the app and its Python service. The app also supports manual and offline workflows.</p>
+    </div>
+    <figure class="media-item project-figure">
+      <a class="media-image-link" href="assets/projects/fruityvens/mobile-dashboard-test.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: FruityVens running on a phone with its sales dashboard visible beside a laptop displaying device data.">
+        <img class="project-image" src="assets/projects/fruityvens/mobile-dashboard-test.jpeg" alt="FruityVens running on a phone with its sales dashboard visible beside a laptop displaying device data." width="1536" height="2048" loading="lazy" decoding="async">
+        <span class="media-open" aria-hidden="true">View full size ↗</span>
+      </a>
+      <figcaption><span class="media-type">PROJECT PHOTO</span>Checking the FruityVens sales dashboard alongside the scale’s device data.</figcaption>
+    </figure>
+  </div>
   <details class="project-details" open><summary>Project details &amp; media <span aria-hidden="true">+</span></summary><div class="details-content"><div class="project-media" role="group" aria-label="FruityVens companion app project documentation"><figure class="media-item">
-  <a class="media-image-link" href="assets/projects/fruityvens/mobile-dashboard-test.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: FruityVens running on a phone with its sales dashboard visible beside a laptop displaying device data.">
-    <img class="project-image" src="assets/projects/fruityvens/mobile-dashboard-test.jpeg" alt="FruityVens running on a phone with its sales dashboard visible beside a laptop displaying device data." width="1536" height="2048" loading="lazy" decoding="async">
-    <span class="media-open" aria-hidden="true">View full size ↗</span>
-  </a>
-  <figcaption><span class="media-type">PROJECT PHOTO</span>Checking the FruityVens sales dashboard alongside the scale’s device data.</figcaption>
- </figure><figure class="media-item">
   <a class="media-image-link" href="assets/projects/fruityvens/development-workspace.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: FruityVens running on a phone between a monitor showing source code and a laptop showing terminal output.">
     <img class="project-image" src="assets/projects/fruityvens/development-workspace.jpeg" alt="FruityVens running on a phone between a monitor showing source code and a laptop showing terminal output." width="1920" height="1080" loading="lazy" decoding="async">
     <span class="media-open" aria-hidden="true">View full size ↗</span>
@@ -582,20 +608,26 @@
   <div class="project-bottom"><p class="project-stack">Flutter · Dart · SQLite · Firebase · Python · FastAPI · scikit-learn</p><div class="project-links"><a href="https://github.com/alhamadaniamir/FruityVens">Companion app repository <span aria-hidden="true">↗</span></a></div></div>
  </article><article class="project" id="robotic-arm">
   <div class="project-topline"><span class="project-category">ROBOTICS · MOTION CONTROL</span></div>
-  <h3>Robotic Arm Motion Control System</h3><p class="project-subtitle">Learning how coordinated motion becomes repeatable behavior.</p>
-  <p>Arduino firmware for sequencing a robotic arm with six servos and a stepper motor. It coordinates joint movement, mirrored base motion, and actuator timing through repeatable movement sequences.</p>
+  <h3>Robotic Arm Motion Control System</h3>
+  <div class="project-overview">
+    <div class="project-brief">
+      <p class="project-subtitle">Learning how coordinated motion becomes repeatable behavior.</p>
+      <p>Arduino firmware for sequencing a robotic arm with six servos and a stepper motor. It coordinates joint movement, mirrored base motion, and actuator timing through repeatable movement sequences.</p>
+    </div>
+    <figure class="media-item project-figure">
+      <a class="media-image-link" href="assets/projects/robotic-arm/extended-arm.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Gray robotic arm extending its open gripper across a workbench beside control electronics.">
+        <img class="project-image" src="assets/projects/robotic-arm/extended-arm.jpeg" alt="Gray robotic arm extending its open gripper across a workbench beside control electronics." width="2048" height="1536" loading="lazy" decoding="async">
+        <span class="media-open" aria-hidden="true">View full size ↗</span>
+      </a>
+      <figcaption><span class="media-type">PROJECT PHOTO</span>The arm extended across the workbench with its gripper open.</figcaption>
+    </figure>
+  </div>
   <details class="project-details" open><summary>Project details &amp; media <span aria-hidden="true">+</span></summary><div class="details-content"><div class="project-media" role="group" aria-label="Robotic arm project documentation"><figure class="media-item">
   <a class="media-image-link" href="assets/projects/robotic-arm/raised-arm.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Gray robotic arm on a workbench with the gripper raised and servo wiring visible.">
     <img class="project-image" src="assets/projects/robotic-arm/raised-arm.jpeg" alt="Gray robotic arm on a workbench with the gripper raised and servo wiring visible." width="1536" height="2048" loading="lazy" decoding="async">
     <span class="media-open" aria-hidden="true">View full size ↗</span>
   </a>
   <figcaption><span class="media-type">PROJECT PHOTO</span>The assembled arm in a raised position, with its joints and servo wiring visible.</figcaption>
- </figure><figure class="media-item">
-  <a class="media-image-link" href="assets/projects/robotic-arm/extended-arm.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Gray robotic arm extending its open gripper across a workbench beside control electronics.">
-    <img class="project-image" src="assets/projects/robotic-arm/extended-arm.jpeg" alt="Gray robotic arm extending its open gripper across a workbench beside control electronics." width="2048" height="1536" loading="lazy" decoding="async">
-    <span class="media-open" aria-hidden="true">View full size ↗</span>
-  </a>
-  <figcaption><span class="media-type">PROJECT PHOTO</span>The arm extended across the workbench with its gripper open.</figcaption>
  </figure><figure class="media-item media-item--wide">
   <video class="project-video" controls playsinline preload="none" poster="assets/projects/robotic-arm/robotic-arm-demo-poster.jpg" width="1280" height="720" aria-label="Robotic arm motion test on the workbench.">
     <source src="assets/projects/robotic-arm/robotic-arm-demo.mp4" type="video/mp4">
@@ -611,15 +643,21 @@
   <div class="project-bottom"><p class="project-stack">Arduino · C++ · Servo · AccelStepper</p><div class="project-links"></div></div>
  </article><article class="project" id="ballclub">
   <div class="project-topline"><span class="project-category">FULL-STACK DEVELOPMENT · OPERATIONS</span></div>
-  <h3>Ballclub</h3><p class="project-subtitle">Making basketball sessions easier to organize.</p>
-  <p>A basketball session management platform that brings player registration, join requests, queues, and payment tracking into one workflow. Owners can organize sessions while players request a place through a shared link.</p>
+  <h3>Ballclub</h3>
+  <div class="project-overview">
+    <div class="project-brief">
+      <p class="project-subtitle">Making basketball sessions easier to organize.</p>
+      <p>A basketball session management platform that brings player registration, join requests, queues, and payment tracking into one workflow. Owners can organize sessions while players request a place through a shared link.</p>
+    </div>
+    <figure class="media-item project-figure">
+      <a class="media-image-link" href="assets/projects/ballclub/dashboard.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Ballclub dashboard with session totals, a status chart, an active session, and recent sessions.">
+        <img class="project-image" src="assets/projects/ballclub/dashboard.png" alt="Ballclub dashboard with session totals, a status chart, an active session, and recent sessions." width="1307" height="724" loading="lazy" decoding="async">
+        <span class="media-open" aria-hidden="true">View full size ↗</span>
+      </a>
+      <figcaption><span class="media-type">SCREENSHOT</span>Dashboard overview of sessions, membership, and revenue.</figcaption>
+    </figure>
+  </div>
   <details class="project-details" open><summary>Project details &amp; media <span aria-hidden="true">+</span></summary><div class="details-content"><div class="project-media" role="group" aria-label="Ballclub project documentation"><figure class="media-item">
-  <a class="media-image-link" href="assets/projects/ballclub/dashboard.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Ballclub dashboard with session totals, a status chart, an active session, and recent sessions.">
-    <img class="project-image" src="assets/projects/ballclub/dashboard.png" alt="Ballclub dashboard with session totals, a status chart, an active session, and recent sessions." width="1307" height="724" loading="lazy" decoding="async">
-    <span class="media-open" aria-hidden="true">View full size ↗</span>
-  </a>
-  <figcaption><span class="media-type">SCREENSHOT</span>Dashboard overview of sessions, membership, and revenue.</figcaption>
- </figure><figure class="media-item">
   <a class="media-image-link" href="assets/projects/ballclub/session-management.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Ballclub session page showing fee, capacity, a shareable join link, and the player queue.">
     <img class="project-image" src="assets/projects/ballclub/session-management.png" alt="Ballclub session page showing fee, capacity, a shareable join link, and the player queue." width="1323" height="724" loading="lazy" decoding="async">
     <span class="media-open" aria-hidden="true">View full size ↗</span>

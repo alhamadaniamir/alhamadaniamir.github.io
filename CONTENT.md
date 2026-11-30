@@ -17,20 +17,23 @@ compact rows with category labels beside plain, comma-separated skill lists.
 On narrow screens, each label sits above its list. All six categories and every
 listed skill remain visible, without cards, borders, or slideshow controls.
 
-Featured project explanations, photos, and videos appear directly below each
-project on the homepage. The full archive keeps the expandable **Project details
-& media** area for focused browsing, and it works without JavaScript.
+Projects with media open with a brief beside a labeled figure. On phones the figure
+sits below the brief. The computer-vision weighing scale uses the dimension drawing
+as its lead figure, with the source measurements in text alongside it.
+Featured project explanations, photos, and videos appear directly below each brief
+on the homepage. The full archive keeps the expandable **Project details & media**
+area, which works without JavaScript.
 Project explanations use a two-column layout with clear headings on wider screens
 and one column on phones. Body text, captions, technology lists, and repository
 links use larger type and stronger contrast for readability.
 Homepage videos autoplay muted while they are visible and pause when scrolled away;
 controls remain available for sound and manual playback.
-The four featured projects now include 13 photos/screenshots and five videos
-from `Documents/ProjectDocumentations`. Project images open in a gallery viewer.
+The four featured projects include a dimension drawing, 13 photos and screenshots,
+and five videos. Project images open in a gallery viewer.
 Archive videos have native playback controls and poster previews; they remain click-to-play.
-Both pages use the same compact two-column media layout. Videos stay within one
-column, with a maximum height of 320 pixels on desktop and 160 pixels on phones;
-the whole frame remains visible without cropping.
+Supporting media use two columns on phones and up to three on wide screens.
+Videos stay within one column, with a maximum height of 284 pixels on desktop
+and 160 pixels on phones. The whole frame remains visible.
 Ballclub shows four screenshots initially on both the homepage and project archive.
 **Show 3 more screenshots** reveals the remaining images; **Show fewer screenshots**
 is available at both the top and bottom of that group. The native disclosure works
@@ -90,10 +93,10 @@ keyboard focus ring. The moon switches to dark colors; the sun returns to light.
 Light is the default. A visitor's choice is saved in their browser and shared
 across the portfolio pages; switching still works if browser storage is blocked.
 The loading screen follows the saved choice, while printed pages use light colors.
-Switching themes reveals the new palette in a circle expanding from the switch
-over 600 milliseconds. Browsers without snapshot-transition support blend the
-background, text, and border colors over 500 milliseconds instead. Visitors who
-prefer reduced motion get an immediate change.
+Switching to dark mode sweeps the new palette down the page over 560 milliseconds.
+Switching back to light mode sweeps it upward. Browsers without snapshot transition
+support blend the background, text, and border colors over 500 milliseconds.
+Visitors who prefer reduced motion get an immediate change.
 
 `theme.js` handles the switch. A small inline script in each HTML head reads the
 saved choice before the page appears. Theme colors are in `style.css`; keep the

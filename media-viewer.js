@@ -7,7 +7,7 @@
   if (!links.length) return;
 
   const root = document.documentElement;
-  const groupSelector = '.project-media, .certificate-list, .archive-certificates';
+  const groupSelector = '.project, .certificate-list, .archive-certificates';
   let dialog, viewport, image, title, description, status, previous, next, zoom, original;
   let gallery = [];
   let currentIndex = 0;

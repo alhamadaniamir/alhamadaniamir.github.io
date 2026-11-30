@@ -588,18 +588,16 @@
       });
       document.querySelectorAll('.home-page .interest').forEach((item) => register([item]));
       document.querySelectorAll('.home-page .toolkit-group, .home-page .education-item').forEach((item) => register([item]));
-      document.querySelectorAll('.home-page .project').forEach((project) => {
-        register(project.querySelectorAll(':scope > .project-topline, :scope > h3, :scope > p'));
-      });
     } else {
       document.querySelectorAll('.archive-intro > *').forEach((item) => register([item]));
       document.querySelectorAll('.archive-section > h2, .archive-section > p, .archive-section > .prose > p, .archive-section > .personal-interests > .personal-interest, .archive-section .education-item, .archive-section .certificate-card, .archive-section > .text-link, .archive-section > .social-links').forEach((item) => register([item]));
-      document.querySelectorAll('.archive-projects .project').forEach((project) => {
-        project.querySelectorAll(':scope > .project-topline, :scope > .project-title, :scope > .project-subtitle, :scope > p, :scope > .project-bottom').forEach((item) => register([item]));
-      });
     }
+    document.querySelectorAll('.project').forEach((project) => {
+      register(project.querySelectorAll(':scope > .project-topline, :scope > h3, :scope > .project-overview'));
+      if (!isHome) register(project.querySelectorAll(':scope > .project-bottom'));
+    });
     document.querySelectorAll('.project-details > summary, .course-domains > summary, .media-more > summary').forEach((item) => register([item], { distance: 5, duration: 720 }));
-    document.querySelectorAll('.media-item').forEach((item) => register([item], { distance: 6, duration: 760 }));
+    document.querySelectorAll('.media-item:not(.project-figure)').forEach((item) => register([item], { distance: 6, duration: 760 }));
 
     const observer = new IntersectionObserver((entries) => {
       const sectionStaggers = new Map();
