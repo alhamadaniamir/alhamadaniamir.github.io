@@ -593,8 +593,7 @@
       document.querySelectorAll('.archive-section > h2, .archive-section > p, .archive-section > .prose > p, .archive-section > .personal-interests > .personal-interest, .archive-section .education-item, .archive-section .certificate-card, .archive-section > .text-link, .archive-section > .social-links').forEach((item) => register([item]));
     }
     document.querySelectorAll('.project').forEach((project) => {
-      register(project.querySelectorAll(':scope > .project-topline, :scope > h3, :scope > .project-overview'));
-      if (!isHome) register(project.querySelectorAll(':scope > .project-bottom'));
+      register(project.querySelectorAll(':scope > .project-overview'));
     });
     document.querySelectorAll('.project-details > summary, .course-domains > summary, .media-more > summary').forEach((item) => register([item], { distance: 5, duration: 720 }));
     document.querySelectorAll('.media-item:not(.project-figure)').forEach((item) => register([item], { distance: 6, duration: 760 }));
@@ -778,7 +777,7 @@
 
   function revealSection(target) {
     if (navigationMotion.matches || typeof target.animate !== 'function') { sectionNavigationActive = false; return; }
-    const elements = [...target.querySelectorAll(':scope > .section-eyebrow, :scope > .section-heading, :scope > h1, :scope > h2, :scope > .section-intro, :scope > .intro-lead, :scope > p')].slice(0, 3);
+    const elements = [...target.querySelectorAll(':scope > .section-eyebrow, :scope > .section-heading, :scope > h1, :scope > h2, :scope > .section-intro, :scope > .intro-lead, :scope > p, :scope > .project-overview > .project-heading')].slice(0, 3);
     if (!elements.length) { sectionNavigationActive = false; return; }
     elements.forEach((element, index) => {
       // Keep titles in their resting position. A soft fade never restarts their motion.

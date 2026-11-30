@@ -224,27 +224,27 @@
         <nav class="archive-jumps" aria-label="Browse projects"><a href="#vision-scale">IoT weighing scale</a><a href="#fruityvens">FruityVens</a><a href="#robotic-arm">Robotic arm</a><a href="#ballclub">Ballclub</a><a href="#barbershop">Barbershop website</a><a href="#portfolio">This portfolio</a></nav>
       </section>
       <section class="archive-projects" aria-label="Project collection"><article class="project" id="vision-scale">
-  <div class="project-topline"><span class="project-category">EMBEDDED SYSTEMS · COMPUTER VISION</span></div>
-  <h3 class="project-title-long">Computer Vision-Based Fruit Detection Automated IoT Weighing Scale with AI-Driven Sales Forecasting and Data Analytics</h3>
   <div class="project-overview">
-    <div class="project-brief">
-      <p class="project-subtitle">Turning a physical measurement into a connected sales workflow.</p>
-      <p>A connected fruit scale built around an ESP32 controller, a load cell, and an ESP32-CAM. The scale coordinates image identification through a Rust and Gemini API, computes the price from measured weight, and records confirmed sales in Firebase.</p>
-      <p class="project-connection">The hardware side of a connected research system. <a href="#fruityvens">FruityVens</a> imports its sale records, sends updated prices back, and provides the sales analytics and forecasting interface.</p>
-      <dl class="project-specs" aria-label="Weighing scale dimensions in centimeters">
-        <div><dt>Base footprint</dt><dd>35 × 31.7 cm</dd></div>
-        <div><dt>Weighing platform</dt><dd>33.9 × 24.4 cm</dd></div>
-        <div><dt>Overall height</dt><dd>55 cm</dd></div>
-        <div><dt>Camera mount</dt><dd>14.6 cm</dd></div>
-      </dl>
-    </div>
+    <header class="project-heading">
+      <div class="project-topline"><span class="project-category">EMBEDDED SYSTEMS · COMPUTER VISION</span></div>
+      <h3 class="project-title-long">Computer Vision-Based Fruit Detection Automated IoT Weighing Scale with AI-Driven Sales Forecasting and Data Analytics</h3>
+      <p class="project-subtitle">Identifies fruit at the scale, calculates its price by weight, and records the confirmed sale.</p>
+    </header>
     <figure class="media-item project-figure project-figure--drawing">
       <a class="media-image-link" href="assets/projects/vision-scale/scale-dimensions.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size weighing scale dimension drawing">
-        <img class="project-image" src="assets/projects/vision-scale/scale-dimensions.jpeg" alt="Dimensioned CAD view of the fruit scale showing the overhead camera mount, weighing platform, and enclosure." width="475" height="372" loading="lazy" decoding="async">
+        <img class="project-image" src="assets/projects/vision-scale/scale-dimensions.jpeg" alt="Isometric drawing of the weighing scale. Base 35 by 31.7 centimeters, weighing platform 33.9 by 24.4 centimeters, overall height 55 centimeters, and camera mount 14.6 centimeters." width="475" height="372" loading="lazy" decoding="async">
         <span class="media-open" aria-hidden="true">View full size ↗</span>
       </a>
-      <figcaption><span class="media-type">DIMENSION DRAWING</span>Isometric view of the scale enclosure and overhead camera mount.</figcaption>
+      <figcaption><span class="media-type">Dimension drawing</span>Isometric view of the enclosure, weighing platform, and overhead camera mount.</figcaption>
     </figure>
+    <div class="project-brief">
+      <p>A connected fruit scale built around an ESP32 controller, a load cell, and an ESP32-CAM. The scale coordinates image identification through a Rust and Gemini API, computes the price from measured weight, and records confirmed sales in Firebase.</p>
+      <p class="project-connection">The hardware side of a connected research system. <a href="#fruityvens">FruityVens</a> imports its sale records, sends updated prices back, and provides the sales analytics and forecasting interface.</p>
+      <div class="project-meta">
+        <p class="project-stack">ESP32 · ESP32-CAM · C++ · NAU7802 · ESP-NOW · Rust · Gemini · Firebase</p>
+        <div class="project-links"><a href="https://github.com/alhamadaniamir/My-thesis-Project-correlation-with-FruityVens-App">Hardware &amp; API <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
   </div>
   <details class="project-details"><summary>Project details &amp; media <span aria-hidden="true">+</span></summary><div class="details-content"><div class="project-features">
   <div class="project-feature"><h4>Measurement &amp; identification</h4><p>The scale controls when the camera captures an image. A Rust API returns a normalized fruit label, including named mango varieties, and the scale displays fruit, weight, and price on its LCD.</p></div>
@@ -255,89 +255,98 @@
   <h4 id="vision-scale-decision">Keep the Gemini key on the server</h4>
   <p>The ESP32-CAM sends identification requests to an authenticated Rust API, which calls Gemini using a server-held key. This keeps the Gemini credential off the camera and centralizes fruit-label handling.</p>
   <p class="decision-tradeoff"><strong>Trade-off:</strong> An extra service to run, with identification depending on both the backend and Gemini being reachable.</p>
- </section><div class="project-media" role="group" aria-label="IoT weighing scale project documentation"><figure class="media-item">
+ </section><div class="project-media project-media--scale" role="group" aria-label="IoT weighing scale project documentation"><figure class="media-item media-item--photo" style="--photo-focus: 70%">
   <a class="media-image-link" href="assets/projects/vision-scale/scale-prototype.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Fruit-weighing scale prototype with an overhead camera, front display, and sample fruit on a laboratory table.">
     <img class="project-image" src="assets/projects/vision-scale/scale-prototype.jpeg" alt="Fruit-weighing scale prototype with an overhead camera, front display, and sample fruit on a laboratory table." width="3024" height="4032" loading="lazy" decoding="async">
     <span class="media-open" aria-hidden="true">View full size ↗</span>
   </a>
-  <figcaption><span class="media-type">PROJECT PHOTO</span>The assembled scale and overhead camera, ready for fruit-detection testing.</figcaption>
- </figure><figure class="media-item">
+  <figcaption><span class="media-type">Assembled prototype</span>The weighing platform sits above a front LCD and confirmation controls on the assembled scale.</figcaption>
+ </figure><figure class="media-item media-item--photo" style="--photo-focus: 70%">
   <a class="media-image-link" href="assets/projects/vision-scale/apple-detection-test.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: An apple on the prototype scale while the team works with laptops beside the device.">
     <img class="project-image" src="assets/projects/vision-scale/apple-detection-test.jpeg" alt="An apple on the prototype scale while the team works with laptops beside the device." width="3024" height="4032" loading="lazy" decoding="async">
     <span class="media-open" aria-hidden="true">View full size ↗</span>
   </a>
-  <figcaption><span class="media-type">PROJECT PHOTO</span>Testing the scale with an apple during a laboratory development session.</figcaption>
+  <figcaption><span class="media-type">Apple detection test</span>An apple on the weighing platform during a laboratory test of the camera and scale.</figcaption>
  </figure><figure class="media-item media-item--wide">
   <video class="project-video" controls playsinline preload="none" poster="assets/projects/vision-scale/fruit-weighing-demo-poster.jpg" width="720" height="1280" aria-label="Fruit weighing and on-device sale confirmation.">
     <source src="assets/projects/vision-scale/fruit-weighing-demo.mp4" type="video/mp4">
     Your browser does not support this video. <a href="assets/projects/vision-scale/fruit-weighing-demo.mp4">Open the video file</a>.
   </video>
-  <figcaption><span class="media-type">PROJECT VIDEO · 0:22</span>Fruit weighing and on-device sale confirmation.</figcaption>
+  <figcaption><span class="media-type">On-device sale · 0:22</span>The scale weighs the fruit and lets the operator confirm the sale directly on the device.</figcaption>
  </figure><figure class="media-item media-item--wide">
   <video class="project-video" controls playsinline preload="none" poster="assets/projects/vision-scale/connected-sales-demo-poster.jpg" width="720" height="1280" aria-label="Scale readings and the connected sales dashboard.">
     <source src="assets/projects/vision-scale/connected-sales-demo.mp4" type="video/mp4">
     Your browser does not support this video. <a href="assets/projects/vision-scale/connected-sales-demo.mp4">Open the video file</a>.
   </video>
-  <figcaption><span class="media-type">PROJECT VIDEO · 0:17</span>Scale readings and the connected sales dashboard.</figcaption>
+  <figcaption><span class="media-type">Sales synchronization · 0:17</span>Follow the sale from the scale readings to the connected dashboard.</figcaption>
  </figure><figure class="media-item media-item--wide">
   <video class="project-video" controls playsinline preload="none" poster="assets/projects/vision-scale/scale-cad-model-poster.jpg" width="576" height="1024" aria-label="CAD model of the scale enclosure and camera mount.">
     <source src="assets/projects/vision-scale/scale-cad-model.mp4" type="video/mp4">
     Your browser does not support this video. <a href="assets/projects/vision-scale/scale-cad-model.mp4">Open the video file</a>.
   </video>
-  <figcaption><span class="media-type">PROJECT VIDEO · 0:05</span>CAD model of the scale enclosure and camera mount.</figcaption>
+  <figcaption><span class="media-type">CAD walkthrough · 0:05</span>A rotating view shows how the camera mount sits above the scale enclosure.</figcaption>
  </figure></div></div></details>
-  <div class="project-bottom"><p class="project-stack">ESP32 · ESP32-CAM · C++ · NAU7802 · ESP-NOW · Rust · Gemini · Firebase</p><div class="project-links"><a href="https://github.com/alhamadaniamir/My-thesis-Project-correlation-with-FruityVens-App">Hardware &amp; API <span aria-hidden="true">↗</span></a></div></div>
  </article><article class="project" id="fruityvens">
-  <div class="project-topline"><span class="project-category">MOBILE DEVELOPMENT · IOT · DATA ANALYTICS</span></div>
-  <h3>FruityVens</h3>
   <div class="project-overview">
-    <div class="project-brief">
-      <p class="project-subtitle">The companion app that makes scale data useful to a vendor.</p>
-      <p>A Flutter companion app for fruit inventory, sales analytics, and AI-driven sales forecasting. Its Python service uses gradient boosting regression to estimate seven-day demand from sales history, while SQLite and Firebase keep the vendor’s records available offline and synchronized with the scale.</p>
-      <p class="project-connection">The software companion to the <a href="#vision-scale">computer-vision weighing scale</a>. Automated measurements come from the hardware; inventory, reporting, and forecasting live in the app and its Python service. The app also supports manual and offline workflows.</p>
-    </div>
-    <figure class="media-item project-figure">
+    <header class="project-heading">
+      <div class="project-topline"><span class="project-category">MOBILE DEVELOPMENT · IOT · DATA ANALYTICS</span></div>
+      <h3>FruityVens</h3>
+      <p class="project-subtitle">Helps fruit vendors track inventory offline and forecast demand from their sales history.</p>
+    </header>
+    <figure class="media-item project-figure media-item--photo" style="--photo-focus: 68%">
       <a class="media-image-link" href="assets/projects/fruityvens/mobile-dashboard-test.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: FruityVens running on a phone with its sales dashboard visible beside a laptop displaying device data.">
         <img class="project-image" src="assets/projects/fruityvens/mobile-dashboard-test.jpeg" alt="FruityVens running on a phone with its sales dashboard visible beside a laptop displaying device data." width="1536" height="2048" loading="lazy" decoding="async">
         <span class="media-open" aria-hidden="true">View full size ↗</span>
       </a>
-      <figcaption><span class="media-type">PROJECT PHOTO</span>Checking the FruityVens sales dashboard alongside the scale’s device data.</figcaption>
+      <figcaption><span class="media-type">Dashboard on a test device</span>FruityVens runs on a phone next to a laptop showing the scale’s device data.</figcaption>
     </figure>
+    <div class="project-brief">
+      <p>A Flutter companion app for fruit inventory, sales analytics, and AI-driven sales forecasting. Its Python service uses gradient boosting regression to estimate seven-day demand from sales history, while SQLite and Firebase keep the vendor’s records available offline and synchronized with the scale.</p>
+      <p class="project-connection">The software companion to the <a href="#vision-scale">computer-vision weighing scale</a>. Automated measurements come from the hardware; inventory, reporting, and forecasting live in the app and its Python service. The app also supports manual and offline workflows.</p>
+      <div class="project-meta">
+        <p class="project-stack">Flutter · Dart · SQLite · Firebase · Python · FastAPI · scikit-learn</p>
+        <div class="project-links"><a href="https://github.com/alhamadaniamir/FruityVens">Companion app repository <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
   </div>
   <details class="project-details"><summary>Project details &amp; media <span aria-hidden="true">+</span></summary><div class="details-content"><div class="project-features">
   <div class="project-feature"><h4>Scale synchronization</h4><p>Imports sale logs from the connected scale through Firebase, normalizes weights and prices, and derives stable identifiers to prevent duplicate imports. Price changes can be published back to the scale.</p></div>
   <div class="project-feature"><h4>Inventory &amp; reporting</h4><p>Supports inventory management, transaction history, revenue summaries, and PDF reports, with local storage for offline workflows.</p></div>
   <div class="project-feature"><h4>AI-driven sales forecasting</h4><p>A Python service uses scikit-learn’s GradientBoostingRegressor to forecast seven-day fruit demand from transaction history. When there is too little training data, it falls back to estimates based on recent sales rates.</p></div>
   <div class="project-feature"><h4>Sign-in &amp; approval workflows</h4><p>Firebase email/password and Google sign-in handle account access. Biometric or PIN unlock controls local app access. Separate owner and worker workflows let workers request sale changes for an owner to review and approve.</p></div>
-</div><div class="project-media" role="group" aria-label="FruityVens companion app project documentation"><figure class="media-item">
+</div><div class="project-media" role="group" aria-label="FruityVens companion app project documentation"><figure class="media-item media-item--photo" style="--photo-focus: 50%">
   <a class="media-image-link" href="assets/projects/fruityvens/development-workspace.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: FruityVens running on a phone between a monitor showing source code and a laptop showing terminal output.">
     <img class="project-image" src="assets/projects/fruityvens/development-workspace.jpeg" alt="FruityVens running on a phone between a monitor showing source code and a laptop showing terminal output." width="1920" height="1080" loading="lazy" decoding="async">
     <span class="media-open" aria-hidden="true">View full size ↗</span>
   </a>
-  <figcaption><span class="media-type">PROJECT PHOTO</span>The companion app running on a physical phone during development.</figcaption>
+  <figcaption><span class="media-type">App development setup</span>The companion app runs on a physical phone alongside the source code and development tools.</figcaption>
  </figure><figure class="media-item media-item--wide">
   <video class="project-video" controls playsinline preload="none" poster="assets/projects/fruityvens/companion-app-demo-poster.jpg" width="720" height="1280" aria-label="FruityVens analytics, recent sales, and history.">
     <source src="assets/projects/fruityvens/companion-app-demo.mp4" type="video/mp4">
     Your browser does not support this video. <a href="assets/projects/fruityvens/companion-app-demo.mp4">Open the video file</a>.
   </video>
-  <figcaption><span class="media-type">PROJECT VIDEO · 0:26</span>FruityVens analytics, recent sales, and history.</figcaption>
+  <figcaption><span class="media-type">App walkthrough · 0:26</span>The demo moves through the analytics dashboard, recent sales, and transaction history.</figcaption>
  </figure></div></div></details>
-  <div class="project-bottom"><p class="project-stack">Flutter · Dart · SQLite · Firebase · Python · FastAPI · scikit-learn</p><div class="project-links"><a href="https://github.com/alhamadaniamir/FruityVens">Companion app repository <span aria-hidden="true">↗</span></a></div></div>
  </article><article class="project" id="robotic-arm">
-  <div class="project-topline"><span class="project-category">ROBOTICS · MOTION CONTROL</span></div>
-  <h3>Robotic Arm Motion Control System</h3>
   <div class="project-overview">
-    <div class="project-brief">
-      <p class="project-subtitle">Learning how coordinated motion becomes repeatable behavior.</p>
-      <p>Arduino firmware for sequencing a robotic arm with six servos and a stepper motor. It coordinates joint movement, mirrored base motion, and actuator timing through repeatable movement sequences.</p>
-    </div>
-    <figure class="media-item project-figure">
+    <header class="project-heading">
+      <div class="project-topline"><span class="project-category">ROBOTICS · MOTION CONTROL</span></div>
+      <h3>Robotic Arm Motion Control System</h3>
+      <p class="project-subtitle">Coordinates six servos and a stepper motor to move the arm through a repeatable sequence.</p>
+    </header>
+    <figure class="media-item project-figure media-item--photo" style="--photo-focus: 50%">
       <a class="media-image-link" href="assets/projects/robotic-arm/extended-arm.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Gray robotic arm extending its open gripper across a workbench beside control electronics.">
         <img class="project-image" src="assets/projects/robotic-arm/extended-arm.jpeg" alt="Gray robotic arm extending its open gripper across a workbench beside control electronics." width="2048" height="1536" loading="lazy" decoding="async">
         <span class="media-open" aria-hidden="true">View full size ↗</span>
       </a>
-      <figcaption><span class="media-type">PROJECT PHOTO</span>The arm extended across the workbench with its gripper open.</figcaption>
+      <figcaption><span class="media-type">Arm extended</span>The base and joints extend the open gripper across the test bench.</figcaption>
     </figure>
+    <div class="project-brief">
+      <p>Arduino firmware for sequencing a robotic arm with six servos and a stepper motor. It coordinates joint movement, mirrored base motion, and actuator timing through repeatable movement sequences.</p>
+      <div class="project-meta">
+        <p class="project-stack">Arduino · C++ · Servo · AccelStepper</p>
+      </div>
+    </div>
   </div>
   <details class="project-details"><summary>Project details &amp; media <span aria-hidden="true">+</span></summary><div class="details-content"><div class="project-features">
   <div class="project-feature"><h4>Coordinated movement</h4><p>Controls the base, shoulder, elbow, wrist, and gripper through a repeatable movement sequence.</p></div>
@@ -348,121 +357,139 @@
     <img class="project-image" src="assets/projects/robotic-arm/raised-arm.jpeg" alt="Gray robotic arm on a workbench with the gripper raised and servo wiring visible." width="1536" height="2048" loading="lazy" decoding="async">
     <span class="media-open" aria-hidden="true">View full size ↗</span>
   </a>
-  <figcaption><span class="media-type">PROJECT PHOTO</span>The assembled arm in a raised position, with its joints and servo wiring visible.</figcaption>
+  <figcaption><span class="media-type">Raised arm and wiring</span>The raised pose shows the arm’s joints, exposed servo wiring, and gripper.</figcaption>
  </figure><figure class="media-item media-item--wide">
   <video class="project-video" controls playsinline preload="none" poster="assets/projects/robotic-arm/robotic-arm-demo-poster.jpg" width="1280" height="720" aria-label="Robotic arm motion test on the workbench.">
     <source src="assets/projects/robotic-arm/robotic-arm-demo.mp4" type="video/mp4">
     Your browser does not support this video. <a href="assets/projects/robotic-arm/robotic-arm-demo.mp4">Open the video file</a>.
   </video>
-  <figcaption><span class="media-type">PROJECT VIDEO · 0:17</span>Robotic arm motion test on the workbench.</figcaption>
+  <figcaption><span class="media-type">Motion test · 0:17</span>The arm moves through its programmed joint sequence on the workbench.</figcaption>
  </figure></div></div></details>
-  <div class="project-bottom"><p class="project-stack">Arduino · C++ · Servo · AccelStepper</p><div class="project-links"></div></div>
  </article><article class="project" id="ballclub">
-  <div class="project-topline"><span class="project-category">FULL-STACK DEVELOPMENT · OPERATIONS</span></div>
-  <h3>Ballclub</h3>
   <div class="project-overview">
-    <div class="project-brief">
-      <p class="project-subtitle">Making basketball sessions easier to organize.</p>
-      <p>A basketball session management platform that brings player registration, join requests, queues, and payment tracking into one workflow. Owners can organize sessions while players request a place through a shared link.</p>
-    </div>
-    <figure class="media-item project-figure">
+    <header class="project-heading">
+      <div class="project-topline"><span class="project-category">FULL-STACK DEVELOPMENT · OPERATIONS</span></div>
+      <h3>Ballclub</h3>
+      <p class="project-subtitle">Turns a shared signup link into a managed player queue, with attendance and payments tracked per session.</p>
+    </header>
+    <figure class="media-item project-figure media-item--screen">
       <a class="media-image-link" href="assets/projects/ballclub/dashboard.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Ballclub dashboard with session totals, a status chart, an active session, and recent sessions.">
         <img class="project-image" src="assets/projects/ballclub/dashboard.png" alt="Ballclub dashboard with session totals, a status chart, an active session, and recent sessions." width="1307" height="724" loading="lazy" decoding="async">
         <span class="media-open" aria-hidden="true">View full size ↗</span>
       </a>
-      <figcaption><span class="media-type">SCREENSHOT</span>Dashboard overview of sessions, membership, and revenue.</figcaption>
+      <figcaption><span class="media-type">Organizer dashboard</span>The dashboard summarizes membership, revenue, and the status of basketball sessions.</figcaption>
     </figure>
+    <div class="project-brief">
+      <p>A basketball session management platform that brings player registration, join requests, queues, and payment tracking into one workflow. Owners can organize sessions while players request a place through a shared link.</p>
+      <div class="project-meta">
+        <p class="project-stack">Vue 3 · FastAPI · MongoDB · Tailwind CSS · Chart.js</p>
+        <div class="project-links"><a href="https://github.com/alhamadaniamir/ballclub-app-front">Backend repository <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
   </div>
   <details class="project-details"><summary>Project details &amp; media <span aria-hidden="true">+</span></summary><div class="details-content"><div class="project-features">
   <div class="project-feature"><h4>Session management</h4><p>Manages session queues, owner approval of join requests, player fees, and payment status.</p></div>
   <div class="project-feature"><h4>Records &amp; reporting</h4><p>Keeps member attendance and payment histories, with dashboard totals and CSV downloads for bookkeeping.</p></div>
   <div class="project-feature"><h4>Application architecture</h4><p>Separates the Vue interface from a Python FastAPI backend and MongoDB persistence.</p></div>
   <div class="project-feature"><h4>Authentication &amp; verification</h4><p>The backend uses JWT authentication, bcrypt password hashing, and request rate limits. The project includes 56 automated API tests covering authentication and club workflows.</p></div>
-</div><div class="project-media" role="group" aria-label="Ballclub project documentation"><figure class="media-item">
+</div><div class="project-media" role="group" aria-label="Ballclub project documentation"><figure class="media-item media-item--screen">
   <a class="media-image-link" href="assets/projects/ballclub/session-management.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Ballclub session page showing fee, capacity, a shareable join link, and the player queue.">
     <img class="project-image" src="assets/projects/ballclub/session-management.png" alt="Ballclub session page showing fee, capacity, a shareable join link, and the player queue." width="1323" height="724" loading="lazy" decoding="async">
     <span class="media-open" aria-hidden="true">View full size ↗</span>
   </a>
-  <figcaption><span class="media-type">SCREENSHOT</span>Session controls bring the join link, capacity, and player queue into one view.</figcaption>
- </figure><figure class="media-item">
+  <figcaption><span class="media-type">Session controls</span>Organizers can see the join link, capacity, and player queue in the same view.</figcaption>
+ </figure><figure class="media-item media-item--screen">
   <a class="media-image-link" href="assets/projects/ballclub/session-history.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Ballclub session history with date and status filters and cards for open and closed sessions.">
     <img class="project-image" src="assets/projects/ballclub/session-history.png" alt="Ballclub session history with date and status filters and cards for open and closed sessions." width="1328" height="727" loading="lazy" decoding="async">
     <span class="media-open" aria-hidden="true">View full size ↗</span>
   </a>
-  <figcaption><span class="media-type">SCREENSHOT</span>Session history with date and status filters.</figcaption>
- </figure><figure class="media-item">
+  <figcaption><span class="media-type">Session history</span>Date and status filters help organizers find previous sessions.</figcaption>
+ </figure><figure class="media-item media-item--screen">
   <a class="media-image-link" href="assets/projects/ballclub/members.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Ballclub member directory with a search field, member cards, CSV export, and an add-member button.">
     <img class="project-image" src="assets/projects/ballclub/members.png" alt="Ballclub member directory with a search field, member cards, CSV export, and an add-member button." width="1319" height="725" loading="lazy" decoding="async">
     <span class="media-open" aria-hidden="true">View full size ↗</span>
   </a>
-  <figcaption><span class="media-type">SCREENSHOT</span>Member management with search and CSV export.</figcaption>
+  <figcaption><span class="media-type">Member directory</span>The directory supports member search and CSV export.</figcaption>
  </figure>
  <details class="media-more">
   <summary><span class="media-more-show">Show 3 more screenshots</span><span class="media-more-hide">Show fewer screenshots</span><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></summary>
-  <div class="media-more-content" id="ballclub-more-screenshots"><div class="media-more-grid"><figure class="media-item">
+  <div class="media-more-content" id="ballclub-more-screenshots"><div class="media-more-grid"><figure class="media-item media-item--screen">
   <a class="media-image-link" href="assets/projects/ballclub/owner-accounts.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Ballclub owner-account page with username search and controls to add or remove an owner.">
     <img class="project-image" src="assets/projects/ballclub/owner-accounts.png" alt="Ballclub owner-account page with username search and controls to add or remove an owner." width="1323" height="717" loading="lazy" decoding="async">
     <span class="media-open" aria-hidden="true">View full size ↗</span>
   </a>
-  <figcaption><span class="media-type">SCREENSHOT</span>A dedicated view for managing owner accounts.</figcaption>
- </figure><figure class="media-item">
+  <figcaption><span class="media-type">Owner access</span>Administrators can search for owner accounts and add or remove access.</figcaption>
+ </figure><figure class="media-item media-item--screen">
   <a class="media-image-link" href="assets/projects/ballclub/account-profile.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Ballclub profile page with account details, masked password fields, and an edit button.">
     <img class="project-image" src="assets/projects/ballclub/account-profile.png" alt="Ballclub profile page with account details, masked password fields, and an edit button." width="1317" height="723" loading="lazy" decoding="async">
     <span class="media-open" aria-hidden="true">View full size ↗</span>
   </a>
-  <figcaption><span class="media-type">SCREENSHOT</span>Account settings keep profile and password updates together.</figcaption>
- </figure><figure class="media-item">
+  <figcaption><span class="media-type">Account settings</span>The profile view keeps account details and password changes together.</figcaption>
+ </figure><figure class="media-item media-item--screen">
   <a class="media-image-link" href="assets/projects/ballclub/owner-sign-in.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Ballclub owner sign-in screen with username and password fields and a log-in button.">
     <img class="project-image" src="assets/projects/ballclub/owner-sign-in.png" alt="Ballclub owner sign-in screen with username and password fields and a log-in button." width="1322" height="721" loading="lazy" decoding="async">
     <span class="media-open" aria-hidden="true">View full size ↗</span>
   </a>
-  <figcaption><span class="media-type">SCREENSHOT</span>The owner sign-in screen.</figcaption>
+  <figcaption><span class="media-type">Owner sign-in</span>The sign-in form gives organizers access to the owner dashboard.</figcaption>
  </figure></div></div></details></div></div></details>
-  <div class="project-bottom"><p class="project-stack">Vue 3 · FastAPI · MongoDB · Tailwind CSS · Chart.js</p><div class="project-links"><a href="https://github.com/alhamadaniamir/ballclub-app-front">Backend repository <span aria-hidden="true">↗</span></a></div></div>
  </article><article class="project" id="barbershop">
-  <div class="project-topline"><span class="project-category">WEB DEVELOPMENT · SERVICE WORKFLOWS</span></div>
-  <h3>Barbershop Website</h3>
   <div class="project-overview">
+    <header class="project-heading">
+      <div class="project-topline"><span class="project-category">WEB DEVELOPMENT · SERVICE WORKFLOWS</span></div>
+      <h3>Barbershop Website</h3>
+      <p class="project-subtitle">Brings services, barber profiles, and appointment requests together in one site.</p>
+    </header>
+    <figure class="media-item project-figure"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_222752.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop homepage screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_222752.png" alt="Barbershop homepage showing the Cors Cut landing section and service details." width="913" height="1031" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">Barbershop homepage</span>The Cors Cut landing page presents the service, pricing, and customer reviews.</figcaption></figure>
     <div class="project-brief">
-      <p class="project-subtitle">A simpler way to present a local service.</p>
       <p>A Flask website for a barbershop, with service and barber profiles, appointment storage, customer reviews, and a gallery data model.</p>
+      <div class="project-meta">
+        <p class="project-stack">Python · Flask · SQLite · HTML · CSS</p>
+      </div>
     </div>
-    <figure class="media-item project-figure"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_222752.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop homepage screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_222752.png" alt="Barbershop homepage showing the Cors Cut landing section and service details." width="913" height="1031" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">PROJECT SCREENSHOT</span>Barbershop homepage and Cors Cut service presentation.</figcaption></figure>
   </div>
   <details class="project-details"><summary>Project details &amp; media <span aria-hidden="true">+</span></summary><div class="details-content"><div class="project-features">
   <div class="project-feature"><h4>Service presentation</h4><p>Organizes services, barber profiles, and review summaries in a server-rendered website.</p></div>
   <div class="project-feature"><h4>Data modeling</h4><p>Defines SQLite storage for appointments, reviews, and gallery entries.</p></div>
 </div><div class="project-media" role="group" aria-label="Barbershop website photos and video">
- <figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_222828.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_222828.png" alt="Light Barbershop homepage showing the Cors Cut service card, pricing, and reviews." width="913" height="1031" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">PROJECT SCREENSHOT</span>Light homepage.</figcaption></figure>
- <figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_222844.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_222844.png" alt="Classic Cuts page introducing the barbershop and its services." width="885" height="1009" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">PROJECT SCREENSHOT</span>Classic Cuts introduction.</figcaption></figure>
- <figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_222906.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_222906.png" alt="Services page listing haircut offerings and service cards." width="885" height="1009" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">PROJECT SCREENSHOT</span>Services overview.</figcaption></figure>
+ <figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_222828.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_222828.png" alt="Light Barbershop homepage showing the Cors Cut service card, pricing, and reviews." width="913" height="1031" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">Light theme</span>The light homepage shows the service card, price, and review summary.</figcaption></figure>
+ <figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_222844.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_222844.png" alt="Classic Cuts page introducing the barbershop and its services." width="885" height="1009" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">Shop introduction</span>The Classic Cuts landing page introduces the barbershop and its services.</figcaption></figure>
+ <figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_222906.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_222906.png" alt="Services page listing haircut offerings and service cards." width="885" height="1009" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">Service list</span>Service cards make the haircut options easy to browse.</figcaption></figure>
  <details class="media-more">
   <summary><span class="media-more-show">Show 6 more screenshots</span><span class="media-more-hide">Show fewer screenshots</span><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></summary>
-  <div class="media-more-content" id="barbershop-more-screenshots"><div class="media-more-grid"><figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_222918.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_222918.png" alt="Booking dashboard showing the barbershop schedule and appointment statuses." width="885" height="1009" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">PROJECT SCREENSHOT</span>Booking schedule.</figcaption></figure>
- <figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_222927.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_222927.png" alt="Team page showing barber profiles and booking links." width="885" height="1009" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">PROJECT SCREENSHOT</span>Barber team.</figcaption></figure>
- <figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_222937.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_222937.png" alt="Gallery page with the About Us section and project gallery area." width="885" height="1009" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">PROJECT SCREENSHOT</span>Gallery and About Us.</figcaption></figure>
- <figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_222947.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_222947.png" alt="Reviews and testimonials page with review cards and ratings." width="885" height="1009" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">PROJECT SCREENSHOT</span>Reviews and testimonials.</figcaption></figure>
- <figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_223003.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_223003.png" alt="Location and contact page with address details and a map." width="913" height="1031" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">PROJECT SCREENSHOT</span>Location and contact.</figcaption></figure>
- <figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_223014.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_223014.png" alt="Book Your Cut appointment form with date, time, and service fields." width="890" height="1008" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">PROJECT SCREENSHOT</span>Appointment form.</figcaption></figure></div></div>
+  <div class="media-more-content" id="barbershop-more-screenshots"><div class="media-more-grid"><figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_222918.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_222918.png" alt="Booking dashboard showing the barbershop schedule and appointment statuses." width="885" height="1009" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">Booking schedule</span>The booking dashboard shows appointments and their current statuses.</figcaption></figure>
+ <figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_222927.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_222927.png" alt="Team page showing barber profiles and booking links." width="885" height="1009" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">Barber profiles</span>The team page introduces the barbers and links visitors to booking.</figcaption></figure>
+ <figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_222937.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_222937.png" alt="Gallery page with the About Us section and project gallery area." width="885" height="1009" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">Gallery and About Us</span>The gallery pairs the shop’s introduction with space for examples of its work.</figcaption></figure>
+ <figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_222947.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_222947.png" alt="Reviews and testimonials page with review cards and ratings." width="885" height="1009" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">Customer reviews</span>The reviews page lists testimonials and their ratings.</figcaption></figure>
+ <figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_223003.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_223003.png" alt="Location and contact page with address details and a map." width="913" height="1031" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">Location and contact</span>A map and contact details help visitors find the barbershop.</figcaption></figure>
+ <figure class="media-item"><a class="media-image-link" href="assets/projects/barbershop/Screenshot_20260913_223014.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Barbershop screenshot in a new tab"><img class="project-image" src="assets/projects/barbershop/Screenshot_20260913_223014.png" alt="Book Your Cut appointment form with date, time, and service fields." width="890" height="1008" loading="lazy" decoding="async"><span class="media-open" aria-hidden="true">View full size ↗</span></a><figcaption><span class="media-type">Appointment form</span>Visitors can select their service, date, and time when requesting an appointment.</figcaption></figure></div></div>
  </details>
 </div></div></details>
-  <div class="project-bottom"><p class="project-stack">Python · Flask · SQLite · HTML · CSS</p><div class="project-links"></div></div>
  </article><article class="project" id="portfolio">
-  <div class="project-topline"><span class="project-category">WEB DEVELOPMENT · COMMUNICATION</span></div>
-  <h3>Personal Engineering Portfolio</h3>
   <div class="project-overview">
+    <header class="project-heading">
+      <div class="project-topline"><span class="project-category">WEB DEVELOPMENT · COMMUNICATION</span></div>
+      <h3>Personal Engineering Portfolio</h3>
+      <p class="project-subtitle">Brings project demos, engineering decisions, credentials, and a résumé together in one site.</p>
+    </header>
+    <figure class="media-item project-figure media-item--screen">
+      <a class="media-image-link" href="assets/projects/portfolio/about-page.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size portfolio screenshot">
+        <img class="project-image" src="assets/projects/portfolio/about-page.webp" alt="Portfolio About page with Amir’s profile, project navigation, résumé link, and engineering interests." width="1280" height="870" loading="lazy" decoding="async">
+        <span class="media-open" aria-hidden="true">View full size ↗</span>
+      </a>
+      <figcaption><span class="media-type">Portfolio homepage</span>The introduction gives visitors a quick view of my profile, engineering interests, and résumé.</figcaption>
+    </figure>
     <div class="project-brief">
-      <p class="project-subtitle">A place to document what I build and what I learn.</p>
       <p>A responsive portfolio for presenting engineering projects, certifications, and the interests behind the work, built with HTML, CSS, and JavaScript.</p>
+      <div class="project-meta">
+        <p class="project-stack">HTML · CSS · JavaScript · GitHub Pages</p>
+        <div class="project-links"><a href="https://github.com/alhamadaniamir/alhamadaniamir.github.io">Source code <span aria-hidden="true">↗</span></a></div>
+      </div>
     </div>
   </div>
-  <details class="project-details"><summary>Project details &amp; media <span aria-hidden="true">+</span></summary><div class="details-content"><div class="project-features">
+  <details class="project-details"><summary>Project details <span aria-hidden="true">+</span></summary><div class="details-content"><div class="project-features">
   <div class="project-feature"><h4>Responsive presentation</h4><p>Uses responsive layouts and expandable project details to keep the introduction readable while leaving room for deeper explanations and media.</p></div>
   <div class="project-feature"><h4>A home for the work</h4><p>Presents a résumé PDF, project links, and certifications in one place.</p></div>
-</div><div class="project-media" role="group" aria-label="This portfolio photos and video">
- <figure class="media-item"><div class="media-placeholder"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="24" height="22" rx="2"/><circle cx="12" cy="12" r="2"/><path d="m5 23 7-7 5 5 4-4 6 6"/></svg><strong>Project image goes here</strong><span>A photo, screenshot, or diagram of the project.</span></div><figcaption><span class="media-type">PHOTO / SCREENSHOT</span>This portfolio in practice</figcaption></figure>
- <figure class="media-item"><div class="media-placeholder"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="24" height="22" rx="2"/><path d="M10 5v22M22 5v22M4 12h6m-6 8h6m12-8h6m-6 8h6"/></svg><strong>Project video goes here</strong><span>A walkthrough of the project in use.</span></div><figcaption><span class="media-type">VIDEO</span>A demonstration of the project</figcaption></figure></div></div></details>
-  <div class="project-bottom"><p class="project-stack">HTML · CSS · JavaScript · GitHub Pages</p><div class="project-links"><a href="https://github.com/alhamadaniamir/alhamadaniamir.github.io">Source code <span aria-hidden="true">↗</span></a></div></div>
+</div></div></details>
  </article></section>
       <div class="archive-cta"><p>Explore the source code behind these completed projects on my GitHub, along with other work across software, hardware, and automation.</p><a class="text-link" href="https://github.com/alhamadaniamir?tab=repositories">Browse my GitHub repositories <span aria-hidden="true">↗</span></a></div>
     </main>

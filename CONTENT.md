@@ -17,9 +17,9 @@ compact rows with category labels beside plain, comma-separated skill lists.
 On narrow screens, each label sits above its list. All six categories and every
 listed skill remain visible, without cards, borders, or slideshow controls.
 
-Projects with media open with a brief beside a labeled figure. On phones the figure
-sits below the brief. The computer-vision weighing scale uses the dimension drawing
-as its lead figure, with the source measurements in text alongside it.
+Project overviews pair a short description, technical summary, and stack with a
+labeled figure. On phones the lead figure sits between the description and the
+full summary. The weighing-scale measurements appear on its lead dimension drawing.
 Featured project explanations, photos, and videos appear directly below each brief
 on the homepage. The full archive keeps the expandable **Project details & media**
 area, which works without JavaScript.
@@ -32,7 +32,7 @@ The four featured projects include a dimension drawing, 13 photos and screenshot
 and five videos. Project images open in a gallery viewer.
 Archive videos have native playback controls and poster previews; they remain click-to-play.
 Supporting media use two columns on phones and up to three on wide screens.
-Videos stay within one column, with a maximum height of 284 pixels on desktop
+Videos stay within one column, with a maximum height of 248 pixels on desktop
 and 160 pixels on phones. The whole frame remains visible.
 Ballclub shows four screenshots initially on both the homepage and project archive.
 **Show 3 more screenshots** reveals the remaining images; **Show fewer screenshots**
@@ -43,7 +43,7 @@ available when browsing Ballclub in the image viewer.
 The Barbershop entry uses the same four-preview pattern, with **Show 6 more
 screenshots** revealing the rest of its ten interface screenshots from
 `assets/projects/barbershop/`. All ten remain available in the image viewer.
-The portfolio entry retains placeholders for future media.
+The portfolio entry uses a screenshot of the About page.
 
 On the full projects page, the IoT weighing scale's **Engineering decision**
 section explains the existing server-held Gemini key, the benefit of keeping it
@@ -268,7 +268,9 @@ The complete certificate collection is linked from the certification section.
 </figure>
 ```
 
-The image fits inside its frame without cropping. For the full-size link used by
+Diagrams and screenshots fit inside their frames. Selected photos use a tighter
+thumbnail crop around the subject, with the original available in the viewer.
+For the full-size link used by
 the current galleries, wrap the image in
 `<a class="media-image-link" href="THE_SAME_IMAGE_PATH" target="_blank" rel="noopener noreferrer">`.
 Duplicate a complete figure to add more images. Project figures share a compact
