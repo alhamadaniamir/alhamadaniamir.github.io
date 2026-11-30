@@ -163,9 +163,10 @@ green halo and a slight lift on hover, with no increase in glow intensity. Navig
 fades in during the move, and normal page scrolling resumes on arrival. The animation
 uses its own progress instead of moving the document on each frame. The introductory
 text fades out before the portfolio text appears; its font size, width, and line breaks stay fixed
-throughout the motion. Scroll back to the top to see the portrait return to the
-full-screen introduction. The sidebar portrait and the homepage footer’s **Back to
-top** link also lead there. Within the same tab, `portfolio-profile-welcome-seen`
+throughout the motion. Scrolling up past About plays the return animation to the
+full-screen introduction automatically. The sidebar portrait and the homepage
+footer’s **Back to top** link also take readers directly to the introduction.
+Within the same tab, `portfolio-profile-welcome-seen`
 starts return visits in the portfolio. Section bookmarks open their sections
 directly, and `#top` opens the introduction. Reduced-motion preferences and
 short viewports use ordinary scrolling between the introduction and the portfolio.

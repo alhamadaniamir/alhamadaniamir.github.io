@@ -12,6 +12,7 @@
   const socials = hero.querySelector('.hero-socials');
   const resume = hero.querySelector('.hero-resume');
   const cue = hero.querySelector('.hero-scroll-cue');
+  const heroTitle = hero.querySelector('h1');
   const profile = layout.querySelector('.profile');
   const profileLink = profile.querySelector('.profile-mark');
   const portrait = { source: hero.querySelector('.hero-portrait'), target: layout.querySelector('.profile-photo') };
@@ -30,6 +31,7 @@
   let printing = false;
   let pendingFocus = null;
   let entryFrame = 0;
+  let destination = null;
   let touchStart = null;
   let autoplayProgress = null;
   const sessionKey = 'portfolio-profile-welcome-seen';
@@ -71,7 +73,7 @@
       hero.inert = enabled && !active;
       socials.inert = resume.inert = enabled && progress > .25;
       cue.inert = enabled && progress > .35;
-      if (!active && pendingFocus) {
+      if (pendingFocus && (hero.contains(pendingFocus) ? progress === 0 : !active)) {
         focusContent(pendingFocus);
         pendingFocus = null;
       }
@@ -122,38 +124,77 @@
       window.scrollTo({ top: autoplayProgress * distance, behavior: 'instant' });
     }
     autoplayProgress = null;
+    destination = null;
     body.classList.remove('hero-entry-running');
     if (wasRunning) scheduleRender();
   }
 
   function showPortfolio() {
     cancelEntry();
+    if (hero.contains(pendingFocus)) pendingFocus = null;
     // Land at the end of the portrait's travel. The same space stays available
-    // above About, so native upward scrolling retraces the movement.
+    // above About for the return animation.
     if (beforePortfolio()) window.scrollTo({ top: distance, behavior: 'instant' });
     render();
   }
 
-  // A single deliberate scroll runs the full opening, independent of how far
-  // a mouse wheel or trackpad travels. Regular scrolling resumes on arrival.
-  function enterPortfolio() {
-    if (!enabled || loading() || entryFrame || !beforePortfolio()) return;
-    if (hero.contains(document.activeElement)) pendingFocus ??= profileLink;
-    const from = clamp(window.scrollY / distance);
+  function showIntroduction() {
+    cancelEntry();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    render();
+  }
+
+  // Run the portrait animation in either direction from a single scroll.
+  function animateOpening(to, from) {
     const started = performance.now();
+    const duration = to === 0 ? 680 : entryDuration;
+    destination = to;
+    autoplayProgress = from;
     body.classList.add('hero-entry-running');
+    render();
     function step(now) {
-      const elapsed = clamp((now - started) / entryDuration);
-      if (elapsed === 1) { showPortfolio(); return; }
-      autoplayProgress = mix(from, 1, elapsed);
+      const elapsed = clamp((now - started) / duration);
+      if (elapsed === 1) {
+        if (to === 0) showIntroduction();
+        else showPortfolio();
+        return;
+      }
+      autoplayProgress = mix(from, to, elapsed);
       render();
       entryFrame = requestAnimationFrame(step);
     }
     entryFrame = requestAnimationFrame(step);
   }
 
+  function enterPortfolio() {
+    if (!enabled || loading() || entryFrame || !beforePortfolio()) return;
+    if (hero.contains(document.activeElement)) pendingFocus ??= profileLink;
+    animateOpening(1, clamp(window.scrollY / distance));
+  }
+
+  function returnToIntroduction(focus = false) {
+    if (loading() || destination === 0) return;
+    const active = document.activeElement;
+    pendingFocus = focus || layout.contains(active) || header.contains(active) || footer.contains(active) ? heroTitle : null;
+    const from = autoplayProgress ?? lastProgress;
+    cancelEntry();
+    if (enabled && from > 0 && window.scrollY <= distance + 100) {
+      animateOpening(0, Math.min(from, .999));
+      return;
+    }
+    showIntroduction();
+    // From deeper sections, reveal the profile without passing through About.
+    if (!motion.matches && typeof hero.animate === 'function') {
+      hero.animate([{ opacity: .55 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+    }
+  }
+
   window.addEventListener('wheel', event => {
     if (!enabled || loading() || event.ctrlKey || event.defaultPrevented || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    if (destination === 0) {
+      if (event.cancelable) event.preventDefault();
+      return;
+    }
     if (event.deltaY < 0) { cancelEntry(true); return; }
     if (event.deltaY > 0 && (entryFrame || beforePortfolio())) {
       if (!event.cancelable) return;
@@ -168,6 +209,10 @@
   }, { passive: true });
   window.addEventListener('touchmove', event => {
     if (!enabled || loading() || !touchStart || event.touches.length !== 1 || event.defaultPrevented) return;
+    if (destination === 0) {
+      if (event.cancelable) event.preventDefault();
+      return;
+    }
     const dx = touchStart.x - event.touches[0].clientX;
     const dy = touchStart.y - event.touches[0].clientY;
     if (dy < -12) { cancelEntry(true); return; }
@@ -181,6 +226,17 @@
   window.addEventListener('touchcancel', clearTouch, { passive: true });
 
   document.addEventListener('keydown', event => {
+    if (destination === 0 && ['Tab', 'Home', 'End', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', ' '].includes(event.key)) {
+      event.preventDefault();
+      return;
+    }
+    if (!loading() && event.key === 'Home' && !event.defaultPrevented && !event.shiftKey &&
+        !event.altKey && !event.metaKey && !event.target.closest('input, textarea, select, [contenteditable="true"]') &&
+        !root.classList.contains('media-viewer-open') && window.scrollY > 0) {
+      event.preventDefault();
+      returnToIntroduction(true);
+      return;
+    }
     if (event.key === 'Escape' || event.key === 'ArrowUp' || event.key === 'PageUp' || event.key === 'Home') cancelEntry(true);
     if (!enabled || loading() || !beforePortfolio() || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
     if (!['ArrowDown', 'PageDown', ' '].includes(event.key) || event.target.closest('input, textarea, select, button, summary, [contenteditable="true"]')) return;
@@ -195,7 +251,7 @@
     const previousY = window.scrollY;
     const previousDistance = distance;
     const progress = autoplayProgress ?? (distance ? clamp(previousY / distance) : 0);
-    const resumeEntry = !!entryFrame;
+    const previousDestination = destination;
     cancelEntry();
     const headerHeight = header.offsetHeight;
     root.style.setProperty('--header-height', px(headerHeight));
@@ -231,11 +287,14 @@
     } else if (previousY >= previousDistance - 1) {
       top = distance + Math.max(0, previousY - previousDistance);
     } else {
-      top = resumeEntry && !enabled ? distance : progress * distance;
+      top = previousDestination === 1 && !enabled ? distance : progress * distance;
     }
     if (Math.abs(top - window.scrollY) > 1) window.scrollTo({ top, behavior: 'instant' });
     render();
-    if (resumeEntry && enabled) enterPortfolio();
+    if (previousDestination === 0) {
+      if (enabled) animateOpening(0, progress);
+      else showIntroduction();
+    } else if (previousDestination === 1 && enabled) enterPortfolio();
   }
 
   function navigateTo(target, behavior, focus = false) {
@@ -270,6 +329,12 @@
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
     if (!distance || !link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.hash === '#top') {
+      event.preventDefault();
+      if (location.hash !== '#top') history.pushState(null, '', '#top');
+      returnToIntroduction(event.detail === 0);
+      return;
+    }
     const target = document.getElementById(link.hash.slice(1));
     if (!target || !layout.contains(target)) return;
     event.preventDefault();
@@ -291,7 +356,7 @@
   });
 
   document.addEventListener('keydown', event => {
-    if (!enabled || loading() || event.key !== 'Tab' || (!entryFrame && window.scrollY <= 0) || !beforePortfolio()) return;
+    if (!enabled || loading() || destination === 0 || event.key !== 'Tab' || (!entryFrame && window.scrollY <= 0) || !beforePortfolio()) return;
     const wasInHero = hero.contains(document.activeElement);
     showPortfolio();
     if (wasInHero) {
@@ -301,6 +366,11 @@
   }, true);
 
   window.addEventListener('scroll', () => {
+    // Crossing back into the intro's scroll space starts the full return.
+    if (enabled && !entryFrame && lastProgress === 1 && beforePortfolio() && !printing && !loading()) {
+      returnToIntroduction();
+      return;
+    }
     if (lastProgress < 1 || beforePortfolio()) scheduleRender();
   }, { passive: true });
   window.addEventListener('resize', measure, { passive: true });
