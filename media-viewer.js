@@ -288,8 +288,6 @@
     const item = metadata(link);
     link.setAttribute('aria-haspopup', 'dialog');
     link.setAttribute('aria-label', `${item.certificate ? 'Preview certificate' : 'View image'}: ${item.certificate ? item.title : item.alt}`);
-    const badge = link.querySelector('.media-open');
-    if (badge) badge.textContent = 'View image';
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
           document.querySelector('#site-styles')?.media !== 'all') return;

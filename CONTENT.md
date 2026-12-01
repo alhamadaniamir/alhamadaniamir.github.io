@@ -20,6 +20,9 @@ listed skill remain visible, without cards, borders, or slideshow controls.
 Project overviews pair a short description, technical summary, and stack with a
 labeled figure. On phones the lead figure sits between the description and the
 full summary. The weighing-scale measurements appear on its lead dimension drawing.
+Its two bench photos keep their original portrait proportions. Engineering notes
+sit beside the pair on wide screens and below them on phones. Each photo has a
+caption underneath, and visitors can open the gallery from the picture or its caption.
 Featured project explanations, photos, and videos appear directly below each brief
 on the homepage. The full archive keeps the expandable **Project details & media**
 area, which works without JavaScript.
