@@ -378,6 +378,8 @@ summary::-webkit-details-marker { display: none; }
 /* Keep project videos compact in both the homepage and the full archive. */
 .project-details .media-item--wide { grid-column: auto; }
 .project-details .project-video { width: 100%; aspect-ratio: 4 / 3; max-height: 248px; }
+.project-details .arm-media .project-video,
+.project-figure > .project-video { aspect-ratio: 16 / 9; }
 .project-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; margin-top: 25px; }
 .scale-documentation { display: grid; gap: clamp(20px, 3vw, 30px); }
 .scale-documentation .project-media { margin: 0; }
@@ -716,8 +718,11 @@ html.media-viewer-open { overflow: hidden; }
 @media (min-width: 761px) and (max-width: 1000px) {
   .home-page .project-features { grid-template-columns: minmax(0, 1fr); }
 }
+@media (min-width: 761px) {
+  .project-overview > .project-figure { margin-block-start: -8px; }
+}
 @media (min-width: 1051px) {
-  :is(.project-media, .media-more-grid):has(> .media-item:nth-of-type(3)) {
+  :is(.project-media:not(.arm-media), .media-more-grid):has(> .media-item:nth-of-type(3)) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

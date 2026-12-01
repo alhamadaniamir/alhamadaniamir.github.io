@@ -29,11 +29,13 @@ area, which works without JavaScript.
 Project explanations use a two-column layout with clear headings on wider screens
 and one column on phones. Body text, captions, technology lists, and repository
 links use larger type and stronger contrast for readability.
-Homepage videos autoplay muted while they are visible and pause when scrolled away;
-controls remain available for sound and manual playback.
+Project videos loop while playing. On the homepage they start muted when visible
+and pause when scrolled away. Controls remain available for sound and playback.
 The four featured projects include a dimension drawing, 13 photos and screenshots,
-and five videos. Project images open in a gallery viewer.
+and six videos. Project images open in a gallery viewer.
 Archive videos have native playback controls and poster previews; they remain click-to-play.
+The robotic arm leads with the kinematics demo. Its original sequential-motion
+test and both bench photos appear in the gallery.
 Supporting media use two columns on phones and up to three on wide screens.
 Videos stay within one column, with a maximum height of 248 pixels on desktop
 and 160 pixels on phones. The whole frame remains visible.
@@ -177,7 +179,7 @@ starts return visits in the portfolio. Section bookmarks open their sections
 directly, and `#top` opens the introduction. Reduced-motion preferences and
 short viewports use ordinary scrolling between the introduction and the portfolio.
 
-The sidebar displays an **Open to work** badge beneath the Computer Engineer role and
+The sidebar displays an **Open to work** badge beneath the Computer Engineering Student role and
 highlights the résumé link across the full sidebar width beneath LinkedIn. The
 dropdown menus contain the portfolio pages; the résumé is available from the
 welcome screen and sidebar.
@@ -230,12 +232,12 @@ areas using the settings below.
 | --- | ---: | ---: |
 | `assets/projects/vision-scale/` | 2 | 3 |
 | `assets/projects/fruityvens/` | 2 | 1 |
-| `assets/projects/robotic-arm/` | 2 | 1 |
+| `assets/projects/robotic-arm/` | 2 | 2 |
 | `assets/projects/ballclub/` | 7 | 0 |
 
-Original files in `Documents/ProjectDocumentations` were preserved. Web videos
-use H.264/AAC MP4 with faststart and total about 26.7 MB. They are fetched when
-visitors choose to play; image previews use lazy loading.
+Original files are in `Documents/ProjectDocumentations`. Web videos use H.264/AAC
+MP4 with faststart and total about 32 MB. Video loads start when playback is
+requested. Image previews use lazy loading.
 
 The ending home-page sections are **Certifications & Seminars → Education →
 Let’s Connect**. Education contains the academic history; technical skills appear

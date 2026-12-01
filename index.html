@@ -641,11 +641,12 @@
       <h3>Robotic Arm Motion Control System</h3>
       <p class="project-subtitle">I started with a fixed sequence of joint movements, then added kinematics to coordinate the arm’s reach.</p>
     </header>
-    <figure class="media-item project-figure media-item--photo" style="--photo-focus: 50%">
-      <a class="media-image-link" href="assets/projects/robotic-arm/extended-arm.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Gray robotic arm extending its open gripper across a workbench beside control electronics.">
-        <img class="project-image" src="assets/projects/robotic-arm/extended-arm.jpeg" alt="Gray robotic arm extending its open gripper across a workbench beside control electronics." width="2048" height="1536" loading="lazy" decoding="async">
-      </a>
-      <figcaption><span class="media-type">Arm extended <span class="media-open" aria-hidden="true">↗</span></span>The base and joints extend the open gripper across the test bench.</figcaption>
+    <figure class="media-item project-figure">
+      <video class="project-video" controls loop playsinline preload="none" poster="assets/projects/robotic-arm/armkinematics-poster.jpg" width="1280" height="720" aria-label="Kinematics bench test showing the robotic arm extending and returning upright.">
+        <source src="assets/projects/robotic-arm/armkinematics.mp4" type="video/mp4">
+        Your browser does not support this video. <a href="assets/projects/robotic-arm/armkinematics.mp4">Open the video file</a>.
+      </video>
+      <figcaption><span class="media-type">Arm kinematics · 0:26</span>The shoulder and elbow extend to carry the gripper forward, then fold back to bring it upright.</figcaption>
     </figure>
     <div class="project-brief">
       <p>Arduino firmware drives six servos and a stepper motor. The paired base servos move in opposite directions to turn one joint, while travel limits and actuator timing control the rest of the motion.</p>
@@ -672,12 +673,11 @@
   </video>
   <figcaption><span class="media-type">Sequential motion · 0:17</span>The first bench test shows the arm stepping through its programmed joint positions.</figcaption>
  </figure>
- <figure class="media-item media-item--wide">
-  <video class="project-video" controls loop playsinline preload="none" poster="assets/projects/robotic-arm/armkinematics-poster.jpg" width="1280" height="720" aria-label="Kinematics bench test showing the robotic arm extending and returning upright.">
-    <source src="assets/projects/robotic-arm/armkinematics.mp4" type="video/mp4">
-    Your browser does not support this video. <a href="assets/projects/robotic-arm/armkinematics.mp4">Open the video file</a>.
-  </video>
-  <figcaption><span class="media-type">Arm kinematics · 0:26</span>The shoulder and elbow extend to carry the gripper forward, then fold back to bring it upright.</figcaption>
+ <figure class="media-item media-item--photo" style="--photo-focus: 50%">
+  <a class="media-image-link" href="assets/projects/robotic-arm/extended-arm.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Gray robotic arm extending its open gripper across a workbench beside control electronics.">
+    <img class="project-image" src="assets/projects/robotic-arm/extended-arm.jpeg" alt="Gray robotic arm extending its open gripper across a workbench beside control electronics." width="2048" height="1536" loading="lazy" decoding="async">
+  </a>
+  <figcaption><span class="media-type">Arm extended <span class="media-open" aria-hidden="true">↗</span></span>The base and joints extend the open gripper across the test bench.</figcaption>
  </figure></div>
 <div class="project-features">
   <div class="project-feature"><h4>Coordinated movement</h4><p>Controls the base, shoulder, elbow, wrist, and gripper through a repeatable movement sequence.</p></div>

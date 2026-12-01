@@ -535,7 +535,6 @@
     projectVideos.forEach((video) => {
       video.muted = true;
       video.setAttribute('muted', '');
-      video.autoplay = true;
     });
 
     const playWhenVisible = (video) => {
