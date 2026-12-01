@@ -284,21 +284,21 @@
       </div>
       <div class="project-media scale-demos" role="group" aria-label="Weighing scale demonstrations">
         <figure class="media-item media-item--wide">
-          <video class="project-video" controls playsinline preload="none" poster="assets/projects/vision-scale/scale-cad-model-poster.jpg" width="576" height="1024" aria-label="CAD model of the scale enclosure and camera mount.">
+          <video class="project-video" controls loop playsinline preload="none" poster="assets/projects/vision-scale/scale-cad-model-poster.jpg" width="576" height="1024" aria-label="CAD model of the scale enclosure and camera mount.">
             <source src="assets/projects/vision-scale/scale-cad-model.mp4" type="video/mp4">
             Your browser does not support this video. <a href="assets/projects/vision-scale/scale-cad-model.mp4">Open the video file</a>.
           </video>
           <figcaption><span class="media-type">CAD walkthrough · 0:05</span>As the model turns, the side view shows how far the camera arm reaches over the platform.</figcaption>
         </figure>
         <figure class="media-item media-item--wide">
-          <video class="project-video" controls playsinline preload="none" poster="assets/projects/vision-scale/fruit-weighing-demo-poster.jpg" width="720" height="1280" aria-label="Fruit weighing and on-device sale confirmation.">
+          <video class="project-video" controls loop playsinline preload="none" poster="assets/projects/vision-scale/fruit-weighing-demo-poster.jpg" width="720" height="1280" aria-label="Fruit weighing and on-device sale confirmation.">
             <source src="assets/projects/vision-scale/fruit-weighing-demo.mp4" type="video/mp4">
             Your browser does not support this video. <a href="assets/projects/vision-scale/fruit-weighing-demo.mp4">Open the video file</a>.
           </video>
           <figcaption><span class="media-type">On-device sale · 0:22</span>Follow the fruit from the tray to the LCD, where the operator can review its label, weight, and total before confirming the sale.</figcaption>
         </figure>
         <figure class="media-item media-item--wide">
-          <video class="project-video" controls playsinline preload="none" poster="assets/projects/vision-scale/connected-sales-demo-poster.jpg" width="720" height="1280" aria-label="Scale readings and the connected sales dashboard.">
+          <video class="project-video" controls loop playsinline preload="none" poster="assets/projects/vision-scale/connected-sales-demo-poster.jpg" width="720" height="1280" aria-label="Scale readings and the connected sales dashboard.">
             <source src="assets/projects/vision-scale/connected-sales-demo.mp4" type="video/mp4">
             Your browser does not support this video. <a href="assets/projects/vision-scale/connected-sales-demo.mp4">Open the video file</a>.
           </video>
@@ -344,7 +344,7 @@
   </a>
   <figcaption><span class="media-type">App development setup <span class="media-open" aria-hidden="true">↗</span></span>The companion app runs on a physical phone alongside the source code and development tools.</figcaption>
  </figure><figure class="media-item media-item--wide">
-  <video class="project-video" controls playsinline preload="none" poster="assets/projects/fruityvens/companion-app-demo-poster.jpg" width="720" height="1280" aria-label="FruityVens analytics, recent sales, and history.">
+  <video class="project-video" controls loop playsinline preload="none" poster="assets/projects/fruityvens/companion-app-demo-poster.jpg" width="720" height="1280" aria-label="FruityVens analytics, recent sales, and history.">
     <source src="assets/projects/fruityvens/companion-app-demo.mp4" type="video/mp4">
     Your browser does not support this video. <a href="assets/projects/fruityvens/companion-app-demo.mp4">Open the video file</a>.
   </video>
@@ -355,7 +355,7 @@
     <header class="project-heading">
       <div class="project-topline"><span class="project-category">ROBOTICS · MOTION CONTROL</span></div>
       <h3>Robotic Arm Motion Control System</h3>
-      <p class="project-subtitle">Coordinates six servos and a stepper motor to move the arm through a repeatable sequence.</p>
+      <p class="project-subtitle">I started with a fixed sequence of joint movements, then added kinematics to coordinate the arm’s reach.</p>
     </header>
     <figure class="media-item project-figure media-item--photo" style="--photo-focus: 50%">
       <a class="media-image-link" href="assets/projects/robotic-arm/extended-arm.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Gray robotic arm extending its open gripper across a workbench beside control electronics.">
@@ -364,7 +364,8 @@
       <figcaption><span class="media-type">Arm extended <span class="media-open" aria-hidden="true">↗</span></span>The base and joints extend the open gripper across the test bench.</figcaption>
     </figure>
     <div class="project-brief">
-      <p>Arduino firmware for sequencing a robotic arm with six servos and a stepper motor. It coordinates joint movement, mirrored base motion, and actuator timing through repeatable movement sequences.</p>
+      <p>Arduino firmware drives six servos and a stepper motor. The paired base servos move in opposite directions to turn one joint, while travel limits and actuator timing control the rest of the motion.</p>
+      <p class="project-connection">For the mechanical design, I drew inspiration from <a href="https://github.com/EbenKouao/arduino-robot-arm">Eben Kouao’s Arduino robotic arm build</a>. Kouao credits Wonder Tiger for the 3D-printed arm model used in his build.</p>
       <div class="project-meta">
         <p class="project-stack">Arduino · C++ · Servo · AccelStepper</p>
       </div>
@@ -374,17 +375,29 @@
   <div class="project-feature"><h4>Coordinated movement</h4><p>Controls the base, shoulder, elbow, wrist, and gripper through a repeatable movement sequence.</p></div>
   <div class="project-feature"><h4>Joint positioning</h4><p>Uses configurable joint travel ranges and gradual servo positioning, including a paired base-servo arrangement.</p></div>
   <div class="project-feature"><h4>Stepper control</h4><p>Configures the stepper&#x27;s maximum speed, acceleration, and target position for controlled movement and return.</p></div>
-</div><div class="project-media" role="group" aria-label="Robotic arm project documentation"><figure class="media-item">
+</div><div class="project-media arm-media" role="group" aria-label="Robotic arm project documentation"><figure class="media-item">
   <a class="media-image-link" href="assets/projects/robotic-arm/raised-arm.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Gray robotic arm on a workbench with the gripper raised and servo wiring visible.">
     <img class="project-image" src="assets/projects/robotic-arm/raised-arm.jpeg" alt="Gray robotic arm on a workbench with the gripper raised and servo wiring visible." width="1536" height="2048" loading="lazy" decoding="async">
   </a>
   <figcaption><span class="media-type">Raised arm and wiring <span class="media-open" aria-hidden="true">↗</span></span>The raised pose shows the arm’s joints, exposed servo wiring, and gripper.</figcaption>
- </figure><figure class="media-item media-item--wide">
-  <video class="project-video" controls playsinline preload="none" poster="assets/projects/robotic-arm/robotic-arm-demo-poster.jpg" width="1280" height="720" aria-label="Robotic arm motion test on the workbench.">
+ </figure>
+ <div class="project-feature">
+  <h4>From joint angles to gripper position</h4>
+  <p>The first version played back preset angles in order. In the later version, I used kinematics to relate the shoulder and elbow angles to the position of the gripper.</p>
+ </div>
+ <figure class="media-item media-item--wide">
+  <video class="project-video" controls loop playsinline preload="none" poster="assets/projects/robotic-arm/robotic-arm-demo-poster.jpg" width="1280" height="720" aria-label="Original robotic arm test with sequential joint movements.">
     <source src="assets/projects/robotic-arm/robotic-arm-demo.mp4" type="video/mp4">
     Your browser does not support this video. <a href="assets/projects/robotic-arm/robotic-arm-demo.mp4">Open the video file</a>.
   </video>
-  <figcaption><span class="media-type">Motion test · 0:17</span>The arm moves through its programmed joint sequence on the workbench.</figcaption>
+  <figcaption><span class="media-type">Sequential motion · 0:17</span>The first bench test shows the arm stepping through its programmed joint positions.</figcaption>
+ </figure>
+ <figure class="media-item media-item--wide">
+  <video class="project-video" controls loop playsinline preload="none" poster="assets/projects/robotic-arm/armkinematics-poster.jpg" width="1280" height="720" aria-label="Kinematics bench test showing the robotic arm extending and returning upright.">
+    <source src="assets/projects/robotic-arm/armkinematics.mp4" type="video/mp4">
+    Your browser does not support this video. <a href="assets/projects/robotic-arm/armkinematics.mp4">Open the video file</a>.
+  </video>
+  <figcaption><span class="media-type">Arm kinematics · 0:26</span>The shoulder and elbow extend to carry the gripper forward, then fold back to bring it upright.</figcaption>
  </figure></div></div></details>
  </article><article class="project" id="ballclub">
   <div class="project-overview">
