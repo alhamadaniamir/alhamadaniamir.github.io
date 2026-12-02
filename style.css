@@ -345,11 +345,15 @@ h2 { font-family: var(--serif); font-size: 32px; font-weight: 400; line-height: 
   gap: 13px clamp(24px, 3vw, 38px);
 }
 .project-overview:has(> .project-figure) { grid-template: "heading visual" auto "brief visual" 1fr / minmax(0, 1.2fr) minmax(0, 1fr); }
-.project-overview:has(.project-title-long) { grid-template-areas: "heading heading" "brief visual"; }
+.project-overview:has(> .project-subtitle) {
+  grid-template-areas: "heading heading" "subtitle visual" "brief visual";
+  grid-template-rows: auto auto 1fr;
+}
 .project-heading { grid-area: heading; min-width: 0; }
 .project-brief { grid-area: brief; min-width: 0; }
 .project-figure { grid-area: visual; }
 .project-subtitle { max-width: 68ch; margin-top: 10px; color: var(--accent); font-weight: 600; line-height: 1.6; }
+.project-overview > .project-subtitle { grid-area: subtitle; margin-top: 0; }
 .project-brief > p { max-width: 72ch; color: var(--ink); line-height: 1.75; }
 .project-brief > p + p { margin-top: 12px; }
 .system-flow { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 22px; padding: 17px 19px; border: 1px solid var(--rule); background: var(--surface); }
@@ -784,6 +788,7 @@ html.media-viewer-open { overflow: hidden; }
   .project-media { gap: 18px 12px; }
   .media-more-grid { gap: 18px 12px; }
   .project-overview:has(> .project-figure) { grid-template: "heading" "visual" "brief" / minmax(0, 1fr); }
+  .project-overview:has(> .project-subtitle) { grid-template: "heading" "subtitle" "visual" "brief" / minmax(0, 1fr); }
   .project-figure { width: min(100%, 380px); }
   .project-media .media-item--wide { grid-column: auto; }
   .media-image-link .project-image { max-height: 160px; }
