@@ -15,6 +15,17 @@
     <!-- Read the saved theme before the first paint, including the loading screen. -->
     <script>
       (() => {
+        if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+          // Keep browser scroll restoration from reopening a bookmark on refresh.
+          if ('scrollRestoration' in history) {
+            const restoration = history.scrollRestoration;
+            history.scrollRestoration = 'manual';
+            window.addEventListener('pageshow', () => {
+              requestAnimationFrame(() => { history.scrollRestoration = restoration; });
+            }, { once: true });
+          }
+          if (location.hash && location.hash !== '#top') history.replaceState(history.state, '', '#top');
+        }
         function handleTransitionPromises(event) {
           const transition = event.viewTransition;
           if (!transition) return;
@@ -399,7 +410,7 @@
     <a class="skip-link" href="#about">Skip to content</a>
     <header class="site-header">
       <div class="header-inner">
-        <a class="wordmark" href="#about" aria-label="Portfolio home"><span>Portfolio</span></a>
+        <a class="wordmark" href="#top" aria-label="Portfolio home"><span>Portfolio</span></a>
         <nav class="main-nav" aria-label="Main navigation">
           <a href="#about" class="nav-link" aria-current="location">About</a>
           <a href="#work" class="nav-link">Projects</a>
@@ -458,18 +469,19 @@
         <section class="about-section section" id="about" aria-labelledby="about-title">
           <div class="section-eyebrow">ABOUT ME</div>
           <h1 id="about-title"><span class="opening-title-piece">Understanding how.</span><br><em><span class="opening-title-piece">Building what’s next.</span></em></h1>
-          <p class="intro-lead"><span class="intro-lead-text">An ambitious computer engineering student exploring how hardware, software, and intelligent systems can work together to solve real problems.</span></p>
+          <p class="intro-lead"><span class="intro-lead-text">I’m drawn to projects where code has to work in the physical world, from recognizing fruit on a scale to guiding a robotic arm’s gripper.</span></p>
           <div class="prose">
             <p>I’m fascinated by how electronics, software, machines, and control systems work together. As a computer engineering student, I’m learning to connect those disciplines through embedded systems, robotics, and applications that solve practical problems and make everyday work easier.</p>
             <p>I’m drawn to <strong>robotics</strong> because I enjoy figuring out how machines sense their surroundings, move with precision, and respond to change. I’m especially interested in how joints work together to follow a planned path smoothly. That interest in how systems behave carries over to <strong>cybersecurity</strong>, where I look at how they can fail and how to protect them. The same curiosity drives my interest in <strong>reverse engineering</strong>. I like taking a design apart to see how it works and what I could improve.</p>
             <p>I like to study a problem in depth, test my assumptions, and refine what I build. My ambition is to grow into an engineer who can carry an idea from a careful investigation to a reliable, useful solution.</p>
           </div>
           <div class="intro-actions">
-            <a class="button" href="projects.html">Explore my work <span aria-hidden="true">↗</span></a>
+            <a class="button" href="research.html">Research <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="about.html">More about me <span aria-hidden="true">↗</span></a>
           </div>
         </section>
 
+        <div class="portfolio-sections">
         <section class="section toolkit-section" aria-labelledby="toolkit-title">
           <div class="section-heading"><h2 id="toolkit-title">Technical skills.</h2></div>
           <div class="toolkit-content">
@@ -479,17 +491,6 @@
             <div class="toolkit-group"><h3>Embedded systems &amp; Robotics</h3><ul class="toolkit-tags"><li>ESP32</li><li>ESP32-S3</li><li>ESP32-CAM</li><li>Raspberry Pi</li><li>Arduino Nano and Uno</li><li>Blynk</li><li>Drake</li><li>Forward &amp; inverse kinematics</li><li>Motion planning</li><li>Robot dynamics</li><li>Control systems</li></ul></div>
             <div class="toolkit-group"><h3>Cybersecurity</h3><ul class="toolkit-tags"><li>SIEM</li><li>Wireshark</li><li>JWT authentication</li><li>tcpdump</li></ul></div>
             <div class="toolkit-group"><h3>Development tools</h3><ul class="toolkit-tags"><li>Git</li><li>Arch Linux</li><li>Vercel</li></ul></div>
-          </div>
-        </section>
-
-        <section class="section interests-section" aria-labelledby="interests-title">
-          <div class="section-heading"><div><p class="section-eyebrow">WHAT I’M INTERESTED IN</p><h2 id="interests-title">Circuits, code, and what connects them.</h2></div></div>
-          <div class="interest-list">
-            <article class="interest"><span class="interest-number" aria-hidden="true">a.</span><div><h3>Hardware &amp; embedded systems</h3><p>Where a circuit starts responding: sensors, firmware, and devices that turn the physical world into useful information.</p></div></article>
-            <article class="interest"><span class="interest-number" aria-hidden="true">b.</span><div><h3>Software &amp; applied AI</h3><p>Turning an idea into a tool people can use, from a clear interface to the logic and data behind it.</p></div></article>
-            <article class="interest"><span class="interest-number" aria-hidden="true">c.</span><div><h3>Robotics &amp; control</h3><p>The moment code becomes motion. I’m interested in how mechanisms, feedback, and planning make machines move with purpose.</p></div></article>
-            <article class="interest"><span class="interest-number" aria-hidden="true">d.</span><div><h3>Cybersecurity</h3><p>Looking for the assumptions a system depends on, how they can fail, and what it takes to protect them.</p></div></article>
-            <article class="interest"><span class="interest-number" aria-hidden="true">e.</span><div><h3>Reverse engineering</h3><p>Working backward from behavior to design, uncovering the decisions inside existing hardware and software, and learning what could work better.</p></div></article>
           </div>
         </section>
 
@@ -817,6 +818,7 @@
           <div class="email-line"><a draggable="false" href="mailto:alhamadani.amirrara@gmail.com">alhamadani.amirrara@gmail.com</a><button class="copy-email" type="button" hidden aria-label="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></svg><span>Copy</span></button><span class="copy-status" role="status" aria-live="polite"></span></div>
           <nav class="social-links" aria-label="Social media profiles"><a href="https://www.instagram.com/mmr_rara/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a><a href="https://www.facebook.com/marzoq.al.hamadani/" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/amir-al-hamadani-116a98423/?isSelfProfile=true" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></nav>
         </section>
+        </div>
       </main>
     </div>
     <footer class="site-footer"><div><p>© <span id="year">2026</span> Amir Hussein R. Al Hamadani</p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div><p class="footer-note">Software, embedded systems, and robotics.</p></footer>

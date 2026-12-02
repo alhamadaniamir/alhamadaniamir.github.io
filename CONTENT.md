@@ -8,11 +8,11 @@ for appearance preferences; no build step is needed.
 The main navigation links to homepage sections; the top-right Menu opens the
 dedicated pages. Research appears
 directly below About me in the Menu and has an in-progress note with no entries yet.
-The Portfolio wordmark returns to the home page.
+The Portfolio wordmark returns to the homepage profile introduction.
 
-The home-page About section introduces the engineering work. Personal interests
-appear only on `about.html`: sports and fitness, time outdoors, music and family,
-reading, and Islam. Edit that page when changing those details. Technical skills use
+The homepage About section introduces the engineering work and links to Research
+and About Me. The engineering interests list and personal interests live on
+`about.html`. Technical skills use
 compact rows with category labels beside plain, comma-separated skill lists.
 On narrow screens, each label sits above its list. All six categories and every
 listed skill remain visible, without cards, borders, or slideshow controls.
@@ -168,10 +168,10 @@ One downward wheel action, upward swipe, or Page Down starts a one-second transi
 The portrait and introduction fade as the About heading, paragraphs, and navigation
 appear. Scrolling up past About plays the return animation to the introduction.
 The homepage footer’s **Back to top** link also returns to the introduction.
-Within the same tab, `portfolio-profile-welcome-seen`
-starts return visits in the portfolio. Section bookmarks open their sections
-directly, and `#top` opens the introduction. Reduced-motion preferences and
-short viewports use ordinary scrolling between the introduction and the portfolio.
+Within the same tab, `portfolio-profile-welcome-seen` starts repeat visits in
+the portfolio. Refreshing the homepage starts at the profile. Opening a section
+bookmark directly still opens that section. Reduced-motion preferences and short
+viewports use ordinary scrolling between the introduction and the portfolio.
 
 The top bookmarks scroll to their sections and replay a gentle fade on every
 click, including repeated visits. Scrolling takes about half a second; the fade

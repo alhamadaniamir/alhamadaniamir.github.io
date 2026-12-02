@@ -78,14 +78,19 @@ body { isolation: isolate; }
   color: var(--accent);
 }
 @media screen {
-  /* The reading column has an opaque surface. The introduction stays open. */
-  .page-layout > main, .archive-main, .site-footer {
+  /* Keep the artwork behind the reading surface outside the opening and About. */
+  .portfolio-sections, .archive-main, .site-footer {
     background-color: var(--paper);
     box-shadow: 0 0 16px 10px var(--paper);
   }
-  .home-hero :where(h1, p, .hero-scroll-cue span) {
+  .home-hero :where(h1, p, .hero-scroll-cue span),
+  .about-section :where(h1, .section-eyebrow, .intro-actions .text-link) {
     paint-order: stroke fill;
     -webkit-text-stroke: 3px var(--paper);
+  }
+  .about-section .opening-title-piece {
+    background: var(--paper);
+    box-shadow: 0 0 8px 3px var(--paper);
   }
 }
 .engineering-mark {
@@ -150,6 +155,7 @@ html:is(.page-preparing, .page-loading, .welcome-active, .welcome-pending, .medi
 .arrow { margin-left: 12px; font-size: 16px; }
 
 .page-layout { padding: 74px var(--page-gutter) 0; }
+.portfolio-sections { display: flow-root; }
 .home-hero { position: relative; display: grid; grid-template-columns: 310px minmax(0, 1fr); align-items: center; column-gap: clamp(56px, 8vw, 110px); max-width: 1140px; min-height: calc(100svh - var(--header-height, 86px)); padding: 48px 48px 72px; margin: 0 auto; }
 .hero-copy { grid-column: 2; grid-row: 1; max-width: 650px; }
 .hero-kicker { display: flex; align-items: center; gap: 12px; color: var(--muted); font: 10px/1.6 var(--mono); letter-spacing: 1.45px; }
@@ -197,6 +203,17 @@ html:is(.page-preparing, .page-loading, .welcome-active, .welcome-pending, .medi
 /* A small, always-visible theme control sits beside the Menu in the masthead. */
 .theme-toggle { position: relative; display: inline-flex; flex: 0 0 44px; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 10px; border: 1px solid var(--rule); border-radius: 50%; color: var(--accent); background: var(--paper); transition: background-color .18s ease, border-color .18s ease, color .3s ease; }
 .theme-toggle--header { margin-left: 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.page-preparing, .page-loading, .welcome-active, .welcome-pending)
+    .site-header:not([inert]) .theme-toggle--header:not([hidden]) {
+    animation: theme-toggle-wiggle .52s ease-in-out .8s;
+  }
+}
+@keyframes theme-toggle-wiggle {
+  28% { rotate: -12deg; }
+  55% { rotate: 9deg; }
+  78% { rotate: -5deg; }
+}
 .theme-toggle:hover { background: var(--soft-green); border-color: var(--border-accent); }
 .theme-toggle:focus-visible { border-radius: 50%; outline-offset: 4px; }
 .theme-toggle svg { position: absolute; top: 50%; left: 50%; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: opacity .24s ease, transform .48s cubic-bezier(.2, .8, .2, 1); }
@@ -283,13 +300,15 @@ main { min-width: 0; }
 }
 .about-section > h1 { margin-inline: auto; font-size: clamp(35px, 5.3vw, 60px); }
 .about-section > .intro-lead {
-  max-width: 64ch;
+  max-width: 68ch;
   margin-inline: auto;
+  padding: 6px 12px;
+  background: var(--paper);
   color: var(--panel-ink);
   text-wrap: balance;
 }
 .about-section > .prose {
-  max-width: 48rem;
+  max-width: 52rem;
   margin: clamp(24px, 3vw, 36px) auto 0;
   padding: clamp(16px, 2.2vw, 25px) clamp(16px, 3vw, 36px);
   border-block: 1px solid var(--rule);

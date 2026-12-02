@@ -36,7 +36,9 @@
   let touchStart = null;
   let autoplayProgress = null;
   const sessionKey = 'portfolio-profile-welcome-seen';
-  const skipInitialProfile = isReturnVisit();
+  const navigationEntry = performance.getEntriesByType('navigation')[0];
+  const startAtProfile = location.hash === '#top' || navigationEntry?.type === 'reload';
+  const skipInitialProfile = !startAtProfile && isReturnVisit();
   const entryDuration = 920;
   const clamp = value => Math.min(1, Math.max(0, value));
   const ease = value => { const p = clamp(value); return p * p * (3 - 2 * p); };
@@ -138,7 +140,7 @@
   // Run the introduction transition in either direction from a single scroll.
   function animateOpening(to, from, offset = 0) {
     const started = performance.now();
-    const duration = to === 0 ? 780 : entryDuration;
+    const duration = (to === 0 ? 780 : entryDuration) * Math.max(.35, Math.abs(to - from));
     destination = to;
     returnOffset = offset;
     autoplayProgress = from;
@@ -159,10 +161,14 @@
   }
 
   function enterPortfolio() {
-    if (!enabled || loading() || entryFrame || !beforePortfolio()) return;
+    if (!enabled || loading() || (destination !== 0 && (entryFrame || !beforePortfolio()))) return;
+    const from = autoplayProgress ?? clamp(window.scrollY / distance);
+    const offset = returnOffset;
+    cancelEntry();
     stopReturnTransition();
+    if (pendingFocus === heroTitle) pendingFocus = aboutTitle;
     if (hero.contains(document.activeElement)) pendingFocus ??= aboutTitle;
-    animateOpening(1, clamp(window.scrollY / distance));
+    animateOpening(1, from, offset);
   }
 
   function stopReturnTransition() {
@@ -176,9 +182,10 @@
     const active = document.activeElement;
     pendingFocus = focus || layout.contains(active) || header.contains(active) || footer.contains(active) ? heroTitle : null;
     const from = autoplayProgress ?? lastProgress;
+    const offset = entryFrame ? returnOffset : distance - window.scrollY;
     cancelEntry();
     if (enabled && from > 0 && nearPortfolioStart()) {
-      animateOpening(0, Math.min(from, .999), distance - window.scrollY);
+      animateOpening(0, Math.min(from, .999), offset);
       return;
     }
 
@@ -206,24 +213,21 @@
     }
   }
 
-  window.addEventListener('wheel', event => {
-    if (!enabled || loading() || event.ctrlKey || event.defaultPrevented || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    if (destination === 0) {
-      if (event.cancelable) event.preventDefault();
-      return;
-    }
-    if (event.deltaY < 0) {
-      if (!entryFrame && !beforePortfolio() && nearPortfolioStart() && event.cancelable) {
-        event.preventDefault();
-        returnToIntroduction();
-      } else cancelEntry(true);
-      return;
-    }
-    if (event.deltaY > 0 && (entryFrame || beforePortfolio())) {
-      if (!event.cancelable) return;
+  function scrollOpening(event, forward) {
+    if (!enabled || loading() || event.defaultPrevented || !event.cancelable ||
+        root.classList.contains('media-viewer-open')) return;
+    if (forward && (entryFrame || beforePortfolio())) {
       event.preventDefault();
       enterPortfolio();
+    } else if (!forward && (entryFrame || Math.abs(window.scrollY - distance) <= 2)) {
+      event.preventDefault();
+      returnToIntroduction();
     }
+  }
+
+  window.addEventListener('wheel', event => {
+    if (event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    scrollOpening(event, event.deltaY > 0);
   }, { passive: false });
 
   window.addEventListener('touchstart', event => {
@@ -231,18 +235,10 @@
     if (event.touches.length > 1) cancelEntry(true);
   }, { passive: true });
   window.addEventListener('touchmove', event => {
-    if (!enabled || loading() || !touchStart || event.touches.length !== 1 || event.defaultPrevented) return;
-    if (destination === 0) {
-      if (event.cancelable) event.preventDefault();
-      return;
-    }
+    if (!touchStart || event.touches.length !== 1) return;
     const dx = touchStart.x - event.touches[0].clientX;
     const dy = touchStart.y - event.touches[0].clientY;
-    if (dy < -12) { cancelEntry(true); return; }
-    if (dy > 12 && Math.abs(dy) > Math.abs(dx) && (entryFrame || beforePortfolio()) && event.cancelable) {
-      event.preventDefault();
-      enterPortfolio();
-    }
+    if (Math.abs(dy) > Math.max(12, Math.abs(dx))) scrollOpening(event, dy > 0);
   }, { passive: false });
   const clearTouch = () => { touchStart = null; };
   window.addEventListener('touchend', clearTouch, { passive: true });
@@ -300,7 +296,8 @@
 
     let top = previousY;
     if (!previousDistance) {
-      if (skipInitialProfile) top = Math.max(distance, previousY);
+      if (startAtProfile) top = 0;
+      else if (skipInitialProfile) top = Math.max(distance, previousY);
     } else if (previousY >= previousDistance - 1) {
       top = distance + Math.max(0, previousY - previousDistance);
     } else {
@@ -311,7 +308,7 @@
     if (previousDestination === 0) {
       if (enabled) animateOpening(0, Math.min(progress, .999), previousOffset);
       else showIntroduction();
-    } else if (previousDestination === 1 && enabled) enterPortfolio();
+    } else if (previousDestination === 1 && enabled) animateOpening(1, progress, previousOffset);
   }
 
   function navigateTo(target, behavior, focus = false) {
@@ -325,15 +322,17 @@
 
   function followHash() {
     const id = location.hash.slice(1);
+    if (id === 'top') {
+      if (window.scrollY > 1 || destination === 1) returnToIntroduction();
+      return;
+    }
     let target;
     try { target = id && document.getElementById(decodeURIComponent(id)); } catch { return; }
     if (target && layout.contains(target)) navigateTo(target, 'instant');
   }
 
   function isReturnVisit() {
-    if (location.hash === '#top') return false;
-    const navigation = performance.getEntriesByType('navigation')[0];
-    if (location.hash || (navigation && navigation.type !== 'navigate')) return true;
+    if (location.hash || navigationEntry?.type === 'back_forward') return true;
     try {
       if (new URL(document.referrer).origin === location.origin) return true;
     } catch { /* A direct visit has no referrer. */ }

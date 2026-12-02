@@ -575,7 +575,7 @@
     const isHome = document.body.classList.contains('home-page');
     if (isHome) {
       const openingRevealsAbout = document.body.classList.contains('hero-morph-ready');
-      document.querySelectorAll('.home-page main > .section').forEach((section) => {
+      document.querySelectorAll('.home-page main .section').forEach((section) => {
         if (openingRevealsAbout && section.matches('.about-section')) return;
         if (section.matches('.about-section, .approach-section, .contact-section')) {
           register(section.children);
@@ -583,11 +583,10 @@
           register(section.querySelectorAll(':scope > .section-heading, :scope > .section-intro'));
         }
       });
-      document.querySelectorAll('.home-page .interest').forEach((item) => register([item]));
       document.querySelectorAll('.home-page .toolkit-group, .home-page .education-item').forEach((item) => register([item]));
     } else {
       document.querySelectorAll('.archive-intro > *').forEach((item) => register([item]));
-      document.querySelectorAll('.archive-section > h2, .archive-section > p, .archive-section > .prose > p, .archive-section > .personal-interests > .personal-interest, .archive-section .education-item, .archive-section .certificate-card, .archive-section > .text-link, .archive-section > .social-links').forEach((item) => register([item]));
+      document.querySelectorAll('.archive-section > h2, .archive-section > p, .archive-section > .prose > p, .archive-section .interest, .archive-section > .personal-interests > .personal-interest, .archive-section .education-item, .archive-section .certificate-card, .archive-section > .text-link, .archive-section > .social-links').forEach((item) => register([item]));
     }
     document.querySelectorAll('.project').forEach((project) => {
       register(project.querySelectorAll(':scope > .project-overview'));
@@ -833,6 +832,11 @@
     link.addEventListener('click', (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (link.matches('.hero-scroll-cue')) return;
+      if (link.hash === '#top') {
+        stopSectionMotion();
+        releaseAnchorLock();
+        return;
+      }
       let target;
       try { target = document.getElementById(decodeURIComponent(link.hash.slice(1))); } catch { return; }
       if (!target || (!sections.includes(target) && !link.closest('.archive-jumps'))) return;
