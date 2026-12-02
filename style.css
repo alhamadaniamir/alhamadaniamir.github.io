@@ -294,7 +294,8 @@ main { min-width: 0; }
   padding: clamp(16px, 2.2vw, 25px) clamp(16px, 3vw, 36px);
   border-block: 1px solid var(--rule);
   background: var(--surface);
-  text-align: start;
+  text-align: justify;
+  hyphens: auto;
 }
 .about-section .prose p { color: var(--ink); }
 h1 { margin-top: 24px; font-family: var(--serif); font-size: clamp(38px, 4vw, 52px); font-weight: 400; line-height: 1.14; letter-spacing: -1.8px; }
