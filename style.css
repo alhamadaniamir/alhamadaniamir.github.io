@@ -723,6 +723,7 @@ html.media-viewer-open { overflow: hidden; }
   .home-page .project-features { grid-template-columns: minmax(0, 1fr); }
 }
 @media (min-width: 761px) {
+  .project-overview:has(> .project-figure > .project-video) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-overview > .project-figure { margin-block-start: -8px; }
 }
 @media (min-width: 1051px) {
