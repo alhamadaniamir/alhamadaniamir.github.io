@@ -30,10 +30,11 @@ Project explanations use a two-column layout with clear headings on wider screen
 and one column on phones. Body text, captions, technology lists, and repository
 links use larger type and stronger contrast for readability.
 Project videos loop while playing. On the homepage they start muted when visible
-and pause when scrolled away. Controls remain available for sound and playback.
+and pause when scrolled away. Select a video to reveal its native controls for
+playback, sound, and fullscreen.
 The four featured projects include a dimension drawing, 13 photos and screenshots,
 and six videos. Project images open in a gallery viewer.
-Archive videos have native playback controls and poster previews; they remain click-to-play.
+Archive videos show poster previews and start playing when selected.
 The robotic arm leads with the kinematics demo. Its original sequential-motion
 test and both bench photos appear in the gallery.
 Supporting media use two columns on phones and up to three on wide screens.
@@ -289,9 +290,9 @@ with the following. Change both file paths and the caption to match your video.
 </figure>
 ```
 
-`controls` lets visitors choose when to play. `preload="none"` avoids downloading
-the video itself during the initial page load. Keep videos short and compressed
-so they remain practical on mobile connections.
+`controls` provides playback controls without JavaScript. With JavaScript,
+`script.js` reveals the controls when the visitor selects the video.
+`preload="none"` defers downloading the video until playback is requested.
 
 To display a still image before playback, add
 `poster="assets/projects/fruityvens-demo-poster.webp"` to `<video>` **after adding

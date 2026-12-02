@@ -528,10 +528,29 @@
     });
   });
 
+  const projectVideos = [...document.querySelectorAll('video.project-video')];
+  projectVideos.forEach((video) => {
+    const preview = document.createElement('div');
+    preview.className = 'project-video-preview';
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'project-video-trigger';
+    const title = video.closest('figure')?.querySelector('.media-type')?.textContent.trim();
+    trigger.setAttribute('aria-label', title ? `Show playback controls for ${title}` : 'Show video playback controls');
+    trigger.addEventListener('click', () => {
+      const hadFocus = document.activeElement === trigger;
+      video.controls = true;
+      trigger.remove();
+      if (hadFocus) video.focus({ preventScroll: true });
+      if (video.paused) video.play().catch(() => {});
+    }, { once: true });
+    video.before(preview);
+    preview.append(video, trigger);
+    video.controls = false;
+  });
+
   // Let homepage visitors see project videos in context without an extra click.
-  // Muted autoplay is allowed by browsers; controls remain available for sound.
   if (document.body.classList.contains('home-page')) {
-    const projectVideos = [...document.querySelectorAll('.project-video')];
     projectVideos.forEach((video) => {
       video.muted = true;
       video.setAttribute('muted', '');
