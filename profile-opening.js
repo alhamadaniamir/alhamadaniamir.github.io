@@ -13,9 +13,7 @@
   const resume = hero.querySelector('.hero-resume');
   const cue = hero.querySelector('.hero-scroll-cue');
   const heroTitle = hero.querySelector('h1');
-  const profile = layout.querySelector('.profile');
-  const profileLink = profile.querySelector('.profile-mark');
-  const portrait = { source: hero.querySelector('.hero-portrait'), target: layout.querySelector('.profile-photo') };
+  const aboutTitle = layout.querySelector('#about-title');
   const textPieces = [...layout.querySelectorAll('.opening-title-piece, .intro-lead-text, .about-section .prose > p')];
   const space = document.createElement('div');
   space.className = 'hero-scroll-space';
@@ -72,7 +70,7 @@
 
     // The welcome dialog owns inert state until it releases the document.
     if (!loading()) {
-      if (enabled && !active && hero.contains(document.activeElement)) pendingFocus ??= profileLink;
+      if (enabled && !active && hero.contains(document.activeElement)) pendingFocus ??= aboutTitle;
       header.inert = navigation < .95;
       layout.inert = footer.inert = enabled && active;
       hero.inert = enabled && !active;
@@ -89,15 +87,11 @@
     const departure = ease((progress - .03) / .45);
     hero.style.setProperty('--opening-extras', String(1 - departure));
     hero.style.setProperty('--opening-copy-shift', px(-12 * departure));
-    hero.style.setProperty('--opening-ring-scale', String(.96 + .06 * departure));
+    hero.style.setProperty('--opening-portrait-scale', String(1 - .04 * departure));
     hero.style.setProperty('--opening-cue', String(1 - ease((progress - .12) / .25)));
     const reveal = ease((progress - .27) / .48);
     layout.style.setProperty('--opening-reveal-opacity', String(reveal));
     layout.style.setProperty('--opening-reveal-y', px(12 * (1 - reveal)));
-    profile.style.setProperty('--opening-sidebar-opacity', String(ease((progress - .55) / .45)));
-    // Once the portraits align, show the sidebar photo under the departing one.
-    profile.style.setProperty('--opening-portrait-opacity', String(ease((progress - .89) / .035)));
-    hero.style.setProperty('--opening-flight-opacity', String(1 - ease((progress - .91) / .09)));
     const travel = compact ? 8 : 18;
     textPieces.forEach((piece, index) => {
       const delay = index < 2 ? .31 + index * .04 : .42 + (index - 2) * .04;
@@ -105,15 +99,6 @@
       piece.style.setProperty('--piece-shift', px((index % 2 ? 1 : -1) * travel * (1 - p)));
       piece.style.setProperty('--piece-opacity', String(p));
     });
-
-    const p = ease((progress - .02) / .87);
-    const { start, end, source } = portrait;
-    const lift = compact ? 5 : 12;
-    source.style.setProperty('--flight-x', px(mix(start.left, end.left, p) - start.left));
-    source.style.setProperty('--flight-y', px(mix(start.top, end.top, p) - start.top + offset * p - Math.sin(Math.PI * p) * lift));
-    source.style.setProperty('--flight-scale-x', mix(1, end.width / start.width, p).toFixed(5));
-    source.style.setProperty('--flight-scale-y', mix(1, end.height / start.height, p).toFixed(5));
-    source.style.setProperty('--flight-radius', `${50 * (1 - p)}%`);
   }
 
   function scheduleRender() {
@@ -139,8 +124,7 @@
     stopReturnTransition();
     cancelEntry();
     if (hero.contains(pendingFocus)) pendingFocus = null;
-    // Land at the end of the portrait's travel. The same space stays available
-    // above About for the return animation.
+    // Keep the scroll space above About available for the return animation.
     if (beforePortfolio()) window.scrollTo({ top: distance, behavior: 'instant' });
     render();
   }
@@ -151,7 +135,7 @@
     render();
   }
 
-  // Run the portrait animation in either direction from a single scroll.
+  // Run the introduction transition in either direction from a single scroll.
   function animateOpening(to, from, offset = 0) {
     const started = performance.now();
     const duration = to === 0 ? 780 : entryDuration;
@@ -177,7 +161,7 @@
   function enterPortfolio() {
     if (!enabled || loading() || entryFrame || !beforePortfolio()) return;
     stopReturnTransition();
-    if (hero.contains(document.activeElement)) pendingFocus ??= profileLink;
+    if (hero.contains(document.activeElement)) pendingFocus ??= aboutTitle;
     animateOpening(1, clamp(window.scrollY / distance));
   }
 
@@ -280,7 +264,7 @@
     if (!enabled || loading() || !beforePortfolio() || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
     if (!['ArrowDown', 'PageDown', ' '].includes(event.key) || event.target.closest('input, textarea, select, button, summary, [contenteditable="true"]')) return;
     event.preventDefault();
-    pendingFocus = profileLink;
+    pendingFocus = aboutTitle;
     enterPortfolio();
   });
 
@@ -300,28 +284,18 @@
     body.classList.add('profile-opening-ready');
     enabled = !motion.matches && window.innerHeight >= 460;
     if (enabled) {
-      body.classList.add('hero-morph-ready', 'hero-morph-measuring');
+      body.classList.add('hero-morph-ready');
       enabled = hero.clientHeight > 0 && hero.scrollHeight <= hero.clientHeight + 2;
     }
     space.hidden = !enabled;
     if (enabled) {
       distance = Math.round(hero.clientHeight * .9);
       space.style.height = `${distance}px`;
-      // Measure the two resting portraits in the same viewport coordinates.
-      const source = portrait.source.getBoundingClientRect();
-      const target = portrait.target.getBoundingClientRect();
-      portrait.start = source;
-      portrait.end = { left: target.left, top: target.top + window.scrollY - distance, width: target.width, height: target.height };
-      portrait.source.style.setProperty('--flight-origin-x', px(source.left));
-      portrait.source.style.setProperty('--flight-origin-y', px(source.top));
-      portrait.source.style.setProperty('--flight-width', px(source.width));
-      portrait.source.style.setProperty('--flight-height', px(source.height));
     } else {
       // Short viewports and reduced motion use ordinary document scrolling.
       body.classList.remove('hero-morph-ready');
       distance = Math.max(1, hero.offsetHeight - headerHeight);
     }
-    body.classList.remove('hero-morph-measuring');
     measuring = false;
 
     let top = previousY;
@@ -383,7 +357,7 @@
     event.preventDefault();
     if (location.hash !== link.hash) history.pushState(null, '', link.hash);
     if (link === cue) {
-      if (event.detail === 0) pendingFocus = profileLink;
+      if (event.detail === 0) pendingFocus = aboutTitle;
       if (enabled) enterPortfolio();
       else showPortfolio();
       return;
@@ -394,7 +368,7 @@
   hero.addEventListener('keydown', event => {
     if (!enabled || event.key !== 'Tab' || event.shiftKey || document.activeElement !== cue) return;
     event.preventDefault();
-    pendingFocus = profileLink;
+    pendingFocus = aboutTitle;
     showPortfolio();
   });
 
@@ -404,7 +378,7 @@
     showPortfolio();
     if (wasInHero) {
       event.preventDefault();
-      (event.shiftKey ? header.querySelector('.site-menu > summary') : profileLink).focus({ preventScroll: true });
+      focusContent(event.shiftKey ? header.querySelector('.site-menu > summary') : aboutTitle);
     }
   }, true);
 

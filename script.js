@@ -574,11 +574,9 @@
 
     const isHome = document.body.classList.contains('home-page');
     if (isHome) {
-      const openingMovesProfile = document.body.classList.contains('hero-morph-ready');
-      const sidebarProfile = document.querySelector('.home-page .profile');
-      if (sidebarProfile && !openingMovesProfile) register([sidebarProfile], { distance: 14, duration: 920 });
+      const openingRevealsAbout = document.body.classList.contains('hero-morph-ready');
       document.querySelectorAll('.home-page main > .section').forEach((section) => {
-        if (openingMovesProfile && section.matches('.about-section')) return;
+        if (openingRevealsAbout && section.matches('.about-section')) return;
         if (section.matches('.about-section, .approach-section, .contact-section')) {
           register(section.children);
         } else {

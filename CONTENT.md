@@ -161,28 +161,17 @@ waits for the styled layout and welcome to finish, without waiting for photos or
 videos to download. The welcome replaces the normal page arrival effect when shown.
 
 After the welcome, the homepage opens on a full-screen profile introduction,
-with the top navigation hidden and a compact View Resume link to the right of
-the social links. It opens the PDF in a new tab. The full label remains visible
-at every screen size; its PDF badge is hidden on smaller screens. One downward
-wheel action, upward swipe, or Page Down starts a one-second transition: the portrait
-moves into the sidebar, while the two heading lines and About paragraphs arrive
-alternately from the left and right and settle into place. The portrait has a soft
-green halo and a slight lift on hover, with no increase in glow intensity. Navigation
-fades in during the move, and normal page scrolling resumes on arrival. The animation
-uses its own progress instead of moving the document on each frame. The introductory
-text fades out before the portfolio text appears; its font size, width, and line breaks stay fixed
-throughout the motion. Scrolling up past About plays the return animation to the
-full-screen introduction automatically. The sidebar portrait and the homepage
-footer’s **Back to top** link also take readers directly to the introduction.
+with the top navigation hidden. It shows the portrait, the **Open to work** badge,
+and links to social profiles, email, and the résumé. **View Resume** opens the PDF
+in a new tab. The link wraps below the social links on narrow screens.
+One downward wheel action, upward swipe, or Page Down starts a one-second transition.
+The portrait and introduction fade as the About heading, paragraphs, and navigation
+appear. Scrolling up past About plays the return animation to the introduction.
+The homepage footer’s **Back to top** link also returns to the introduction.
 Within the same tab, `portfolio-profile-welcome-seen`
 starts return visits in the portfolio. Section bookmarks open their sections
 directly, and `#top` opens the introduction. Reduced-motion preferences and
 short viewports use ordinary scrolling between the introduction and the portfolio.
-
-The sidebar displays an **Open to work** badge beneath the Computer Engineering Student role and
-highlights the résumé link across the full sidebar width beneath LinkedIn. The
-dropdown menus contain the portfolio pages; the résumé is available from the
-welcome screen and sidebar.
 
 The top bookmarks scroll to their sections and replay a gentle fade on every
 click, including repeated visits. Scrolling takes about half a second; the fade
@@ -378,8 +367,8 @@ publish; these local changes do not update the live site automatically.
 
 ## Profile, navigation, and résumé
 
-- Replace `assets/profile.jpg` to update the portrait. The homepage profile uses
-  `.profile-photo`; its framing is set by `object-fit` and `object-position`.
+- Replace `assets/profile.jpg` to update the portrait. The homepage introduction
+  uses `.hero-portrait`, with framing set by `object-fit` and `object-position`.
 - The green mask in `assets/favicon.svg` is the browser-tab icon. The header and
   loading screen use the Portfolio wordmark without a logo.
 - The header and menu appear in all seven HTML files. Make matching edits in
