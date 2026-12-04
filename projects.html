@@ -237,9 +237,8 @@
       <figcaption><span class="media-type">Enclosure layout <span class="media-open" aria-hidden="true">↗</span></span>The upright holds the camera over the tray, leaving the sloped front panel in view of the person weighing the fruit.</figcaption>
     </figure>
     <div class="project-brief">
-      <p>A connected fruit scale built around an ESP32 controller, a load cell, and an ESP32-CAM. The scale coordinates image identification through a Rust and Gemini API, computes the price from measured weight, and records confirmed sales in Firebase.</p>
-      <p>The scale recognizes 23 fruit labels. It distinguishes Carabao, Indian, and Apple mangoes so vendors can set a price per kilogram for each variety.</p>
-      <p>For example, a 350 g Carabao mango at ₱70/kg comes to ₱24.50. The scale saves the unit price with the sale, so the record shows what the customer paid even after a price change.</p>
+      <p>A multi-board IoT fruit scale pairs an ESP32 master controller and a 24-bit NAU7802 load-cell ADC with an ESP32-CAM vision node. When fruit settles on the 33.9 × 24.4 cm weighing platform, the master triggers a 12 V LED and coordinates image capture over router-free ESP-NOW. The vision node sends the image to Gemini through an authenticated Rust serverless API on Vercel. The master computes the price and logs timestamped sales to Firebase.</p>
+      <p>The evaluated vision pipeline classifies 20 fruit labels, distinguishing Carabao, Indian, and Apple mangoes so vendors can price each variety separately. At ₱70/kg, a 350 g Carabao mango costs ₱24.50. The scale records the unit price at the time of sale so historical records stay accurate after price updates. We ran 25 hardware and integration test cases. A field evaluation using ISO/IEC 25010:2023 quality criteria involved 30 respondents, including 20 Barra wet-market vendors and 10 computer engineers.</p>
       <p class="project-connection">The hardware side of a connected research system. <a href="#fruityvens">FruityVens</a> imports its sale records, sends updated prices back, and provides the sales analytics and forecasting interface.</p>
       <div class="project-meta">
         <p class="project-stack">ESP32 · ESP32-CAM · C++ · NAU7802 · ESP-NOW · Rust · Gemini · Firebase</p>
@@ -262,13 +261,13 @@
             <a class="media-image-link" href="assets/projects/vision-scale/apple-detection-test.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: An apple on the prototype scale while the team works with laptops beside the device.">
               <img class="project-image" src="assets/projects/vision-scale/apple-detection-test.jpeg" alt="An apple on the prototype scale while the team works with laptops beside the device." width="3024" height="4032" loading="lazy" decoding="async">
             </a>
-            <figcaption><span class="media-type">Apple detection test <span class="media-open" aria-hidden="true">↗</span></span>The laptop shows the camera’s view of the apple on the tray. This lets the operator check the framing during a bench test.</figcaption>
+            <figcaption><span class="media-type">Apple detection test <span class="media-open" aria-hidden="true">↗</span></span>We placed an apple on the tray to check how it appeared in the camera frame during bench testing. We used the same setup to test recognition across the fruit categories in our evaluation.</figcaption>
           </figure>
         </div>
         <div class="scale-bench-notes">
           <div class="project-feature">
             <h4>Measurement &amp; identification</h4>
-            <p>The scale controls when the camera captures an image. A Rust API returns a normalized fruit label, including named mango varieties, and the scale displays fruit, weight, and price on its LCD.</p>
+            <p>When the scale detects fruit on the tray, it triggers the camera. The LCD then shows the identified fruit, its measured weight, and the calculated price.</p>
           </div>
           <div class="project-feature">
             <h4>Device communication</h4>
@@ -288,14 +287,14 @@
             <source src="assets/projects/vision-scale/scale-cad-model.mp4" type="video/mp4">
             Your browser does not support this video. <a href="assets/projects/vision-scale/scale-cad-model.mp4">Open the video file</a>.
           </video>
-          <figcaption><span class="media-type">CAD walkthrough</span>As the model turns, the side view shows how far the camera arm reaches over the platform.</figcaption>
+          <figcaption><span class="media-type">CAD walkthrough</span>The 3D model shows how the weighing tray, enclosure, and overhead camera mount fit together. Our literature review guided the prototype design.</figcaption>
         </figure>
         <figure class="media-item media-item--wide">
           <video class="project-video" controls loop playsinline preload="none" poster="assets/projects/vision-scale/fruit-weighing-demo-poster.jpg" width="720" height="1280" aria-label="Fruit weighing and on-device sale confirmation.">
             <source src="assets/projects/vision-scale/fruit-weighing-demo.mp4" type="video/mp4">
             Your browser does not support this video. <a href="assets/projects/vision-scale/fruit-weighing-demo.mp4">Open the video file</a>.
           </video>
-          <figcaption><span class="media-type">On-device sale</span>Follow the fruit from the tray to the LCD, where the operator can review its label, weight, and total before confirming the sale.</figcaption>
+          <figcaption><span class="media-type">On-device sale</span>The operator reviews the fruit label, weight, and total price on the LCD before confirming the sale. The confirmed transaction syncs through Firebase and appears in the <strong>FruityVens</strong> companion app.</figcaption>
         </figure>
         <figure class="media-item media-item--wide">
           <video class="project-video" controls loop playsinline preload="none" poster="assets/projects/vision-scale/connected-sales-demo-poster.jpg" width="720" height="1280" aria-label="Scale readings and the connected sales dashboard.">
