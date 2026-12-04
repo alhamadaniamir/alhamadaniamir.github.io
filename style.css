@@ -369,10 +369,7 @@ h2 { font-family: var(--serif); font-size: 32px; font-weight: 400; line-height: 
   gap: 13px clamp(24px, 3vw, 38px);
 }
 .project-overview:has(> .project-figure) { grid-template: "heading visual" auto "brief visual" 1fr / minmax(0, 1.2fr) minmax(0, 1fr); }
-.project-overview:has(> .project-subtitle) {
-  grid-template-areas: "heading heading" "subtitle visual" "brief visual";
-  grid-template-rows: auto auto 1fr;
-}
+.project-overview:has(> .project-drawings) { grid-template: "heading" "subtitle" "brief" "visual" / minmax(0, 1fr); }
 .project-heading { grid-area: heading; min-width: 0; }
 .project-brief { grid-area: brief; min-width: 0; }
 .project-figure { grid-area: visual; }
@@ -743,7 +740,11 @@ html.media-viewer-open { overflow: hidden; }
 }
 @media (min-width: 761px) {
   .project-overview:has(> .project-figure .project-video) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .project-overview > .project-figure { margin-block-start: -8px; }
+  .project-overview > .project-figure:not(.project-drawings) { margin-block-start: -8px; }
+  .scale-brief { display: grid; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+  .scale-brief > :is(p, .project-meta) { margin-top: 0; }
+  .scale-brief > :is(.project-connection, .project-meta) { grid-column: 1 / -1; max-width: none; }
+  .project-drawings { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
 }
 @media (min-width: 1051px) {
   :is(.project-media:not(.arm-media), .media-more-grid):has(> .media-item:nth-of-type(3)) {
@@ -791,9 +792,8 @@ html.media-viewer-open { overflow: hidden; }
   .contact-section { padding-bottom: 47px; }
   .project-media { gap: 18px 12px; }
   .media-more-grid { gap: 18px 12px; }
-  .project-overview:has(> .project-figure) { grid-template: "heading" "visual" "brief" / minmax(0, 1fr); }
-  .project-overview:has(> .project-subtitle) { grid-template: "heading" "subtitle" "visual" "brief" / minmax(0, 1fr); }
-  .project-figure { width: min(100%, 380px); }
+  .project-overview:has(> .project-figure:not(.project-drawings)) { grid-template: "heading" "visual" "brief" / minmax(0, 1fr); }
+  .project-figure:not(.project-drawings) { width: min(100%, 380px); }
   .project-media .media-item--wide { grid-column: auto; }
   .media-image-link .project-image { max-height: 160px; }
   .project-figure .media-image-link .project-image:not(.project-figure--drawing .project-image) { max-height: 200px; }
