@@ -611,7 +611,7 @@
       register(project.querySelectorAll(':scope > .project-overview'));
     });
     document.querySelectorAll('.project-details > summary, .course-domains > summary, .media-more > summary').forEach((item) => register([item], { distance: 5, duration: 720 }));
-    document.querySelectorAll('.media-item:not(.project-figure)').forEach((item) => register([item], { distance: 6, duration: 760 }));
+    document.querySelectorAll('.media-item:not(.project-figure, .project-figure .media-item)').forEach((item) => register([item], { distance: 6, duration: 760 }));
 
     const observer = new IntersectionObserver((entries) => {
       const sectionStaggers = new Map();

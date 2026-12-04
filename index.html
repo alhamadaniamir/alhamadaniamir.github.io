@@ -503,12 +503,20 @@
       <h3 class="project-title-long">Computer Vision-Based Fruit Detection Automated IoT Weighing Scale with AI-Driven Sales Forecasting and Data Analytics</h3>
     </header>
     <p class="project-subtitle">Identifies fruit at the scale, calculates its price by weight, and records the confirmed sale.</p>
-    <figure class="media-item project-figure project-figure--drawing">
-      <a class="media-image-link" href="assets/projects/vision-scale/scale-dimensions.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size weighing scale dimension drawing">
-        <img class="project-image" src="assets/projects/vision-scale/scale-dimensions.jpeg" alt="Isometric drawing of the weighing scale. Base 35 by 31.7 centimeters, weighing platform 33.9 by 24.4 centimeters, overall height 55 centimeters, and camera mount 14.6 centimeters." width="475" height="372" loading="lazy" decoding="async">
-      </a>
-      <figcaption><span class="media-type">Enclosure layout <span class="media-open" aria-hidden="true">↗</span></span>The upright holds the camera over the tray, leaving the sloped front panel in view of the person weighing the fruit.</figcaption>
-    </figure>
+    <div class="project-figure project-drawings">
+      <figure class="media-item project-figure--drawing">
+        <a class="media-image-link" href="assets/projects/vision-scale/scale-dimensions.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size weighing scale dimension drawing">
+          <img class="project-image" src="assets/projects/vision-scale/scale-dimensions.jpeg" alt="Isometric drawing of the weighing scale. Base 35 by 31.7 centimeters, weighing platform 33.9 by 24.4 centimeters, overall height 55 centimeters, and camera mount 14.6 centimeters." width="475" height="372" loading="lazy" decoding="async">
+        </a>
+        <figcaption><span class="media-type">Enclosure layout <span class="media-open" aria-hidden="true">↗</span></span>The upright holds the camera over the tray, leaving the sloped front panel in view of the person weighing the fruit.</figcaption>
+      </figure>
+      <figure class="media-item project-figure--drawing" style="--drawing-ratio: 963 / 697">
+        <a class="media-image-link" href="assets/projects/vision-scale/placementofcomponents.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size component placement diagram">
+          <img class="project-image" src="assets/projects/vision-scale/placementofcomponents.jpeg" alt="Annotated CAD views of the scale. Two ESP32 microcontrollers and a real-time clock sit in the base with the load cell and battery. Insets show the overhead ESP32-CAM and LED, the buzzer, and the front LCD and buttons." width="963" height="697" loading="lazy" decoding="async">
+        </a>
+        <figcaption><span class="media-type">Component placement <span class="media-open" aria-hidden="true">↗</span></span>The CAD layout shows the two ESP32 microcontrollers mounted in the base beside the real-time clock, with the ESP32-CAM and LED above the weighing tray. The front-panel view shows the LCD and confirmation buttons.</figcaption>
+      </figure>
+    </div>
     <div class="project-brief">
       <p>A multi-board IoT fruit scale pairs an ESP32 master controller and a 24-bit NAU7802 load-cell ADC with an ESP32-CAM vision node. When fruit settles on the 33.9 × 24.4 cm weighing platform, the master triggers a 12 V LED and coordinates image capture over router-free ESP-NOW. The vision node sends the image to Gemini through an authenticated Rust serverless API on Vercel. The master computes the price and logs timestamped sales to Firebase.</p>
       <p>The evaluated vision pipeline classifies 20 fruit labels, distinguishing Carabao, Indian, and Apple mangoes so vendors can price each variety separately. At ₱70/kg, a 350 g Carabao mango costs ₱24.50. The scale records the unit price at the time of sale so historical records stay accurate after price updates. We ran 25 hardware and integration test cases. A field evaluation using ISO/IEC 25010:2023 quality criteria involved 30 respondents, including 20 Barra wet-market vendors and 10 computer engineers.</p>
