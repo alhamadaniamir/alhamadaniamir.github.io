@@ -742,14 +742,24 @@ html.media-viewer-open { overflow: hidden; }
   .project-overview:has(> .project-figure .project-video) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .project-overview:has(> .project-figure--chart) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  }
-  .project-overview > .project-figure:not(.project-drawings) { margin-block-start: -8px; }
+  .project-overview > .project-figure:not(.project-drawings, .project-figure--chart, :has(.project-video)) { margin-block-start: -8px; }
   .scale-brief { display: grid; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
   .scale-brief > :is(p, .project-meta) { margin-top: 0; }
   .scale-brief > :is(.project-connection, .project-meta) { grid-column: 1 / -1; max-width: none; }
   .project-drawings { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  .project-overview:has(> .project-figure--chart) {
+    grid-template: "heading heading" "subtitle subtitle" "brief visual" / minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+}
+@media (min-width: 961px) {
+  .project-overview:has(> .project-figure--chart) {
+    grid-template: "heading heading" auto "subtitle visual" auto "brief visual" 1fr / minmax(0, 1fr) minmax(0, 1.45fr);
+  }
+  .project-overview:has(> .project-figure .project-video) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
 }
 @media (min-width: 1051px) {
   :is(.project-media:not(.arm-media), .media-more-grid):has(> .media-item:nth-of-type(3)) {
@@ -797,9 +807,14 @@ html.media-viewer-open { overflow: hidden; }
   .contact-section { padding-bottom: 47px; }
   .project-media { gap: 18px 12px; }
   .media-more-grid { gap: 18px 12px; }
-  .project-overview:has(> .project-figure:not(.project-drawings)) { grid-template: "heading" "visual" "brief" / minmax(0, 1fr); }
+  .project-overview:has(> .project-figure:not(.project-drawings, .project-figure--chart)) {
+    grid-template: "heading" "visual" "brief" / minmax(0, 1fr);
+  }
+  .project-overview:has(> .project-figure--chart) {
+    grid-template: "heading" "subtitle" "visual" "brief" / minmax(0, 1fr);
+  }
   .project-figure:not(.project-drawings) { width: min(100%, 380px); }
-  .project-figure.project-figure--chart { width: min(100%, 460px); }
+  .project-figure.project-figure--chart { width: min(100%, 520px); }
   .project-media .media-item--wide { grid-column: auto; }
   .media-image-link .project-image { max-height: 160px; }
   .project-figure .media-image-link .project-image:not(.project-figure--drawing .project-image) { max-height: 200px; }
