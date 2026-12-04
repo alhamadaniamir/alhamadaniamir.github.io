@@ -325,11 +325,11 @@
       <h3>FruityVens</h3>
       <p class="project-subtitle">Helps fruit vendors track inventory offline and forecast demand from their sales history.</p>
     </header>
-    <figure class="media-item project-figure media-item--photo" style="--photo-focus: 68%">
-      <a class="media-image-link" href="assets/projects/fruityvens/mobile-dashboard-test.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: FruityVens running on a phone with its sales dashboard visible beside a laptop displaying device data.">
-        <img class="project-image" src="assets/projects/fruityvens/mobile-dashboard-test.jpeg" alt="FruityVens running on a phone with its sales dashboard visible beside a laptop displaying device data." width="1536" height="2048" loading="lazy" decoding="async">
+    <figure class="media-item project-figure project-figure--drawing" style="--drawing-ratio: 2 / 1">
+      <a class="media-image-link" href="assets/projects/fruityvens/exampleforthetrends.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size example sales trends chart">
+        <img class="project-image" src="assets/projects/fruityvens/sales-trends-sample.webp" alt="Line chart comparing seven-day rolling averages of daily kilograms sold for nine fruits, using generated sample sales." width="1728" height="864" loading="lazy" decoding="async">
       </a>
-      <figcaption><span class="media-type">Dashboard on a test device <span class="media-open" aria-hidden="true">↗</span></span>FruityVens runs on a phone next to a laptop showing the scale’s device data.</figcaption>
+      <figcaption><span class="media-type">Example sales trends <span class="media-open" aria-hidden="true">↗</span></span>Generated sample sales show how seven-day averages make trends easier to spot. FruityVens uses past sales to forecast how many kilograms of each fruit may sell over the next seven days, helping vendors plan stock purchases.</figcaption>
     </figure>
     <div class="project-brief">
       <p>A Flutter companion app for fruit inventory, sales analytics, and AI-driven sales forecasting. Its Python service uses gradient boosting regression to estimate seven-day demand from sales history, while SQLite and Firebase keep the vendor’s records available offline and synchronized with the scale.</p>
@@ -345,7 +345,14 @@
   <div class="project-feature"><h4>Inventory &amp; reporting</h4><p>Supports inventory management, transaction history, revenue summaries, and PDF reports, with local storage for offline workflows.</p></div>
   <div class="project-feature"><h4>AI-driven sales forecasting</h4><p>A Python service uses scikit-learn’s GradientBoostingRegressor to forecast seven-day fruit demand from transaction history. When there is too little training data, it falls back to estimates based on recent sales rates.</p></div>
   <div class="project-feature"><h4>Sign-in &amp; approval workflows</h4><p>Firebase email/password and Google sign-in handle account access. Biometric or PIN unlock controls local app access. Separate owner and worker workflows let workers request sale changes for an owner to review and approve.</p></div>
-</div><div class="project-media" role="group" aria-label="FruityVens companion app project documentation"><figure class="media-item media-item--photo" style="--photo-focus: 50%">
+</div><div class="project-media" role="group" aria-label="FruityVens companion app project documentation">
+ <figure class="media-item media-item--photo" style="--photo-focus: 68%">
+   <a class="media-image-link" href="assets/projects/fruityvens/mobile-dashboard-test.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: FruityVens running on a phone with its sales dashboard visible beside a laptop displaying device data.">
+     <img class="project-image" src="assets/projects/fruityvens/mobile-dashboard-test.jpeg" alt="FruityVens running on a phone with its sales dashboard visible beside a laptop displaying device data." width="1536" height="2048" loading="lazy" decoding="async">
+   </a>
+   <figcaption><span class="media-type">Dashboard on a test device <span class="media-open" aria-hidden="true">↗</span></span>During bench testing, we compared the scale’s sale data with the record displayed in FruityVens, checking the fruit label, weight, and total after import.</figcaption>
+ </figure>
+ <figure class="media-item media-item--photo" style="--photo-focus: 50%">
   <a class="media-image-link" href="assets/projects/fruityvens/development-workspace.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: FruityVens running on a phone between a monitor showing source code and a laptop showing terminal output.">
     <img class="project-image" src="assets/projects/fruityvens/development-workspace.jpeg" alt="FruityVens running on a phone between a monitor showing source code and a laptop showing terminal output." width="1920" height="1080" loading="lazy" decoding="async">
   </a>
@@ -355,7 +362,7 @@
     <source src="assets/projects/fruityvens/companion-app-demo.mp4" type="video/mp4">
     Your browser does not support this video. <a href="assets/projects/fruityvens/companion-app-demo.mp4">Open the video file</a>.
   </video>
-  <figcaption><span class="media-type">App walkthrough</span>The demo moves through the analytics dashboard, recent sales, and transaction history.</figcaption>
+  <figcaption><span class="media-type">App walkthrough</span>The walkthrough shows how vendors review revenue and sales by fruit, check recent sales, and look up individual transactions in the history.</figcaption>
  </figure></div></div></details>
  </article><article class="project" id="robotic-arm">
   <div class="project-overview">

@@ -37,8 +37,9 @@
   function metadata(link) {
     const thumbnail = link.querySelector('img');
     const certificate = link.closest('.certificate-card');
+    const usesThumbnail = certificate || link.pathname.toLowerCase().endsWith('.pdf');
     return {
-      source: certificate ? thumbnail.currentSrc || thumbnail.src : link.href,
+      source: usesThumbnail ? thumbnail.currentSrc || thumbnail.src : link.href,
       original: link.href,
       alt: thumbnail.alt,
       title: (certificate || link.closest('.project'))?.querySelector('h3, h2')?.textContent.trim() || 'Project image',
