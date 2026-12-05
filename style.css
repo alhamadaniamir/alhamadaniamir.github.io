@@ -740,9 +740,6 @@ html.media-viewer-open { overflow: hidden; }
   .home-page .project-features { grid-template-columns: minmax(0, 1fr); }
 }
 @media (min-width: 761px) {
-  .project-overview:has(> .project-figure .project-video) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .project-overview > .project-figure:not(.project-drawings, .project-figure--chart, :has(.project-video)) { margin-block-start: -8px; }
   .scale-brief { display: grid; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
   .scale-brief > :is(p, .project-meta) { margin-top: 0; }
@@ -750,7 +747,7 @@ html.media-viewer-open { overflow: hidden; }
   .project-drawings { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
 }
 @media (min-width: 861px) {
-  .project-overview:has(> .project-figure--chart) {
+  .project-overview:has(> .project-figure--chart, > .project-figure .project-video) {
     grid-template:
       "heading visual" auto
       "subtitle visual" auto
@@ -764,11 +761,8 @@ html.media-viewer-open { overflow: hidden; }
   }
 }
 @media (min-width: 961px) {
-  .project-overview:has(> .project-figure--chart) {
+  .project-overview:has(> .project-figure--chart, > .project-figure .project-video) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
-  }
-  .project-overview:has(> .project-figure .project-video) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   }
 }
 @media (min-width: 1051px) {
@@ -817,7 +811,7 @@ html.media-viewer-open { overflow: hidden; }
   .contact-section { padding-bottom: 47px; }
   .project-media { gap: 18px 12px; }
   .media-more-grid { gap: 18px 12px; }
-  .project-overview:has(> .project-figure:not(.project-drawings, .project-figure--chart)) {
+  .project-overview:has(> .project-figure:not(.project-drawings)) {
     grid-template: "heading" "visual" "brief" / minmax(0, 1fr);
   }
   .project-figure:not(.project-drawings) { width: min(100%, 380px); }
@@ -829,10 +823,10 @@ html.media-viewer-open { overflow: hidden; }
   .certificate-marquee .certificate-preview { height: 115px; }
 }
 @media (max-width: 860px) {
-  .project-overview:has(> .project-figure--chart) {
+  .project-overview:has(> .project-figure--chart, > .project-figure .project-video) {
     grid-template: "heading" "subtitle" "visual" "brief" "meta" / minmax(0, 1fr);
   }
-  .project-figure.project-figure--chart { width: min(100%, 520px); }
+  .project-figure:is(.project-figure--chart, :has(.project-video)) { width: min(100%, 520px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

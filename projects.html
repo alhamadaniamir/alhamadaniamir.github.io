@@ -369,8 +369,8 @@
     <header class="project-heading">
       <div class="project-topline"><span class="project-category">ROBOTICS · MOTION CONTROL</span></div>
       <h3>Robotic Arm Motion Control System</h3>
-      <p class="project-subtitle">I started with a fixed sequence of joint movements, then added kinematics to coordinate the arm’s reach.</p>
     </header>
+    <p class="project-subtitle">I started with a fixed sequence of joint movements, then added kinematics to coordinate the arm’s reach.</p>
     <figure class="media-item project-figure">
       <video class="project-video" controls loop playsinline preload="none" poster="assets/projects/robotic-arm/armkinematics-poster.jpg" width="1280" height="720" aria-label="Kinematics bench test showing the robotic arm extending and returning upright.">
         <source src="assets/projects/robotic-arm/armkinematics.mp4" type="video/mp4">
@@ -380,10 +380,10 @@
     </figure>
     <div class="project-brief">
       <p>Arduino firmware drives six servos and a stepper motor. The robotic arm provides full 6-DOF positioning, wrist roll, and gripping. Two base servos move in opposite directions to drive the same joint in sync, using the mirrored command S5 = 180° − S4. The arm can lift loads within its payload limit. Inverse kinematics calculates the joint angles for a desired position, and motion interpolation coordinates the movement to that position and back to the starting pose.</p>
+    </div>
+    <div class="project-meta">
       <p class="project-connection">For the mechanical design, I drew inspiration from <a href="https://github.com/EbenKouao/arduino-robot-arm">Eben Kouao’s Arduino robotic arm build</a>. Kouao credits Wonder Tiger for the 3D-printed arm model used in his build.</p>
-      <div class="project-meta">
-        <p class="project-stack">Arduino · C++ · Servo · AccelStepper</p>
-      </div>
+      <p class="project-stack">Arduino · C++ · Servo · AccelStepper</p>
     </div>
   </div>
   <details class="project-details"><summary>Project details &amp; media <span aria-hidden="true">+</span></summary><div class="details-content"><div class="project-features">
@@ -400,7 +400,7 @@
   <h4>From joint angles to gripper position</h4>
   <p>When I tested the arm on the bench, I set the shoulder and elbow angles in the code. To move the gripper a little farther forward at the same height, I had to adjust both angles. I wanted to choose where the gripper should go and let the arm work out how to reach it.</p>
   <p>I read <cite>Modern Robotics</cite> by Kevin M. Lynch and Frank C. Park and watched robotics tutorials on YouTube to learn kinematics on my own. Knowing the joint angles and the lengths of the arm’s links lets me calculate where the gripper will end up.</p>
-  <p>I used that relationship in reverse when I added inverse kinematics to the controller. Now I enter how far forward and how high I want the gripper to reach, and the controller calculates the shoulder and elbow angles. In the demo, you can see both joints move together in small steps as the arm reaches forward and returns to its starting pose.</p>
+  <p>I applied what I learned by adding inverse kinematics to the arm’s controller. Now I enter how far forward and how high I want the gripper to reach, and the controller calculates the shoulder and elbow angles. In the demo, you can see both joints move together in small steps as the arm reaches forward and returns to its starting pose.</p>
  </div>
  <figure class="media-item media-item--wide">
   <video class="project-video" controls loop playsinline preload="none" poster="assets/projects/robotic-arm/robotic-arm-demo-poster.jpg" width="1280" height="720" aria-label="Original robotic arm test with sequential joint movements.">
