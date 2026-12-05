@@ -313,8 +313,6 @@ main { min-width: 0; }
   padding: clamp(16px, 2.2vw, 25px) clamp(16px, 3vw, 36px);
   border-block: 1px solid var(--rule);
   background: var(--surface);
-  text-align: justify;
-  hyphens: auto;
 }
 .about-section .prose p { color: var(--ink); }
 h1 { margin-top: 24px; font-family: var(--serif); font-size: clamp(38px, 4vw, 52px); font-weight: 400; line-height: 1.14; letter-spacing: -1.8px; }
@@ -324,6 +322,23 @@ h1 em { color: var(--accent); font-weight: 400; }
 .prose strong { color: var(--accent); font-weight: 600; transition: background-color .24s ease, color .24s ease; }
 .prose p, .approach-section > p:not(.section-eyebrow) { color: var(--muted); font-size: 15px; line-height: 1.85; }
 .prose p + p { margin-top: 18px; }
+.prose p,
+.archive-intro .intro-lead,
+.section-intro,
+.project-subtitle,
+.project-brief > p,
+.details-content :is(p, li),
+.media-item figcaption,
+.interest p,
+.personal-interest p,
+.education-detail,
+.certificate-description,
+.archive-cta > p,
+.approach-section > p:not(.section-eyebrow),
+.contact-section > p:not(.section-eyebrow) {
+  text-align: justify;
+  hyphens: auto;
+}
 .about-section h1, .archive-intro h1, .section h2, .archive-section h2, .project h3, .personal-interest h3, .education-item h3, .toolkit-group h3, .certificate-info h3, .engineering-decision h4 { position: relative; width: fit-content; max-width: 100%; transition: color .28s ease; }
 .intro-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 24px; margin-top: 24px; }
 .intro-actions > a { gap: 10px; min-height: 44px; margin-top: 0; }
@@ -669,7 +684,7 @@ html.media-viewer-open { overflow: hidden; }
 .personal-page .prose { max-width: 760px; }
 .personal-interests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 42px; margin-top: 28px; }
 .personal-interest h3 { color: var(--accent); font-size: 15px; font-weight: 600; }
-.personal-interest p { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.85; text-align: justify; }
+.personal-interest p { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.85; }
 .page-links { display: flex; flex-wrap: wrap; column-gap: 32px; padding-top: 5px; }
 .research-page { min-height: calc(100svh - 260px); }
 .education-page .education-detail { font-size: 13px; }
