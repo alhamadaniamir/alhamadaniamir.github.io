@@ -659,14 +659,16 @@
     </div>
   </div>
   <details class="project-details" open><summary>Project details &amp; media <span aria-hidden="true">+</span></summary><div class="details-content"><div class="project-media arm-media" role="group" aria-label="Robotic arm project documentation"><figure class="media-item">
-  <a class="media-image-link" href="assets/projects/robotic-arm/raised-arm.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Gray robotic arm on a workbench with the gripper raised and servo wiring visible.">
-    <img class="project-image" src="assets/projects/robotic-arm/raised-arm.jpeg" alt="Gray robotic arm on a workbench with the gripper raised and servo wiring visible." width="1536" height="2048" loading="lazy" decoding="async">
+  <a class="media-image-link" href="assets/projects/robotic-arm/raised-arm.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size photo of the robotic arm in its starting pose">
+    <img class="project-image" src="assets/projects/robotic-arm/raised-arm.jpeg" alt="Gray robotic arm in its starting pose on a workbench, with the gripper raised." width="1536" height="2048" loading="lazy" decoding="async">
   </a>
-  <figcaption><span class="media-type">Raised arm and wiring <span class="media-open" aria-hidden="true">↗</span></span>The raised pose shows the arm’s joints, exposed servo wiring, and gripper.</figcaption>
+  <figcaption><span class="media-type">Robotic arm view <span class="media-open" aria-hidden="true">↗</span></span>The arm starts in this position and returns to it after completing its movement.</figcaption>
  </figure>
  <div class="project-feature">
   <h4>From joint angles to gripper position</h4>
-  <p>The first version replayed preset angles in order. With inverse kinematics, I can specify a target reach and height, and the controller calculates the joint angles needed to move the gripper there.</p>
+  <p>When I tested the arm on the bench, I set the shoulder and elbow angles in the code. To move the gripper a little farther forward at the same height, I had to adjust both angles. I wanted to choose where the gripper should go and let the arm work out how to reach it.</p>
+  <p>I read <cite>Modern Robotics</cite> by Kevin M. Lynch and Frank C. Park and watched robotics tutorials on YouTube to learn kinematics on my own. Knowing the joint angles and the lengths of the arm’s links lets me calculate where the gripper will end up.</p>
+  <p>I used that relationship in reverse when I added inverse kinematics to the controller. Now I enter how far forward and how high I want the gripper to reach, and the controller calculates the shoulder and elbow angles. In the demo, you can see both joints move together in small steps as the arm reaches forward and returns to its starting pose.</p>
  </div>
  <figure class="media-item media-item--wide">
   <video class="project-video" controls loop playsinline preload="none" poster="assets/projects/robotic-arm/robotic-arm-demo-poster.jpg" width="1280" height="720" aria-label="Original robotic arm test with sequential joint movements.">
@@ -679,7 +681,7 @@
   <a class="media-image-link" href="assets/projects/robotic-arm/extended-arm.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image in a new tab: Gray robotic arm extending its open gripper across a workbench beside control electronics.">
     <img class="project-image" src="assets/projects/robotic-arm/extended-arm.jpeg" alt="Gray robotic arm extending its open gripper across a workbench beside control electronics." width="2048" height="1536" loading="lazy" decoding="async">
   </a>
-  <figcaption><span class="media-type">Arm extended <span class="media-open" aria-hidden="true">↗</span></span>The base and joints extend the open gripper across the test bench.</figcaption>
+  <figcaption><span class="media-type">Forward reach <span class="media-open" aria-hidden="true">↗</span></span>The arm reaches forward over the workbench with its gripper open before returning to its starting pose.</figcaption>
  </figure></div>
 <div class="project-features">
   <div class="project-feature"><h4>Coordinated movement</h4><p>Controls the base, shoulder, elbow, wrist, and gripper through a repeatable movement sequence.</p></div>
