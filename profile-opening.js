@@ -305,6 +305,10 @@
     }
     if (Math.abs(top - window.scrollY) > 1) window.scrollTo({ top, behavior: 'instant' });
     render();
+    if (!previousDistance) {
+      followHash();
+      document.dispatchEvent(new Event('portfolio:profile-ready'));
+    }
     if (previousDestination === 0) {
       if (enabled) animateOpening(0, Math.min(progress, .999), previousOffset);
       else showIntroduction();
@@ -409,6 +413,5 @@
     }).observe(header);
   }
   measure();
-  styles.addEventListener('load', () => { measure(); followHash(); }, { once: true });
-  requestAnimationFrame(followHash);
+  styles.addEventListener('load', measure, { once: true });
 })();

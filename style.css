@@ -262,6 +262,9 @@ html.theme-reveal::view-transition { pointer-events: none; }
   html:active-view-transition-type(page)::view-transition-group(site-header),
   html:active-view-transition-type(page)::view-transition-old(site-header),
   html:active-view-transition-type(page)::view-transition-new(site-header) { animation: none; mix-blend-mode: normal; }
+  html:active-view-transition-type(page):has(.opening-header-hidden)::view-transition-old(site-header) {
+    animation: page-depart .36s cubic-bezier(.4, 0, .2, 1) both;
+  }
   html:is(.profile-return, :active-view-transition-type(page))::view-transition { pointer-events: none; }
 }
 @keyframes page-depart { from { opacity: 1; } to { opacity: 0; } }

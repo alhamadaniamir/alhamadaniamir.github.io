@@ -41,6 +41,7 @@
           const transition = event.viewTransition;
           if (!transition) return;
           if (document.readyState === 'loading' || document.querySelector('#site-styles')?.media !== 'all' ||
+              !document.body?.classList.contains('profile-opening-ready') ||
               window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
               document.documentElement.matches('.page-preparing, .page-loading, .welcome-active, .welcome-pending')) {
             transition.skipTransition();
@@ -130,6 +131,12 @@
         let letterCounter;
         const entranceAnimations = new Set();
         const inertElements = new Map();
+
+        function showPreparedContent() {
+          if (stylesReady && (loader || (!welcome && document.body?.classList.contains('profile-opening-ready')))) {
+            root.classList.remove('page-preparing');
+          }
+        }
 
         function finishWhenReady() {
           if (finished || !stylesReady || !contentReady) return;
@@ -324,6 +331,8 @@
             showTimer = window.setTimeout(showLoader, 50);
             return;
           }
+          // Let the loader paint if the opening script is still downloading.
+          document.querySelector('#profile-opening-script')?.removeAttribute('blocking');
           previousFocus = document.activeElement;
           // Show the inline loader even if the stylesheet is still downloading.
           const styles = document.querySelector('#site-styles');
@@ -355,7 +364,7 @@
           document.body.append(loader);
           if (welcome) prepareLetterCenter();
           root.classList.add('page-loading');
-          if (stylesReady) root.classList.remove('page-preparing');
+          showPreparedContent();
           const continueButton = loader.querySelector('button');
           continueButton.addEventListener('click', dismiss);
           loader.addEventListener('keydown', (event) => {
@@ -369,11 +378,12 @@
         document.addEventListener('load', (event) => {
           if (event.target.id === 'site-styles') {
             event.target.media = 'all';
-            if (!welcome || loader) root.classList.remove('page-preparing');
             stylesReady = true;
+            showPreparedContent();
             finishWhenReady();
           }
         }, true);
+        document.addEventListener('portfolio:profile-ready', showPreparedContent, { once: true });
         document.addEventListener('error', (event) => {
           if (event.target.id === 'site-styles') restorePage();
         }, true);
@@ -400,7 +410,7 @@
     <link id="site-styles" rel="stylesheet" href="style.css" media="all">
     <noscript><link rel="stylesheet" href="style.css"></noscript>
     <script src="theme.js" defer></script>
-    <script src="profile-opening.js" defer></script>
+    <script id="profile-opening-script" src="profile-opening.js" defer blocking="render"></script>
     <script src="script.js" defer></script>
     <script src="engineering-field.js" defer></script>
     <script src="gallery-preview.js" defer></script>

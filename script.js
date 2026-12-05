@@ -311,7 +311,8 @@
       requested = intent?.path === canonicalPagePath(new URL(location.href)) && Date.now() - intent.time < 15000;
       if (requested) sessionStorage.removeItem(pageIntentKey);
     } catch { /* Normal arrival does not require storage. */ }
-    const content = document.querySelector('.home-page .page-layout, .archive-main');
+    const opensProfile = location.hash === '#top' && document.body.classList.contains('home-page');
+    const content = document.querySelector(opensProfile ? '.home-hero' : '.home-page .page-layout, .archive-main');
     if (!content || typeof content.animate !== 'function' ||
         window.portfolioPageTransition ||
         document.documentElement.matches('.welcome-active, .welcome-pending')) return;
@@ -364,7 +365,7 @@
         stopEntrance();
         return;
       }
-      if (document.readyState === 'loading' ||
+      if (content.hidden || document.readyState === 'loading' ||
           document.querySelector('#site-styles')?.media !== 'all' ||
           document.documentElement.matches('.page-preparing, .page-loading')) return;
 
@@ -372,8 +373,8 @@
       readinessObserver.disconnect();
       try {
         const animation = content.animate(
-          [{ opacity: .7 }, { opacity: 1 }],
-          { duration: 320, easing: 'cubic-bezier(.2, .65, .3, 1)' },
+          [{ opacity: opensProfile ? .45 : .7 }, { opacity: 1 }],
+          { duration: opensProfile ? 400 : 320, easing: 'cubic-bezier(.2, .65, .3, 1)' },
         );
         animation.id = 'page-enter';
         entranceAnimation = animation;
